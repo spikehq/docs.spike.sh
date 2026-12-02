@@ -52,7 +52,7 @@ Spike suggests **Primary**, **Secondary** and **Tertiary**. Use your own words i
 
 The layer's members are a cycle, exactly as before. The rotation walks that cycle and fills the group.
 
-These examples use one layer with four members — Aditi, Damanpreet, Marco and Carolina, in that order — putting **2 people on call at once** on a weekly rotation.
+These examples use one layer with four members — **A**, **B**, **C** and **D**, in that order — putting **2 people on call at once** on a weekly rotation.
 
 {% tabs %}
 {% tab title="All together" %}
@@ -60,9 +60,9 @@ The whole group changes at each handoff.
 
 ```mermaid
 flowchart LR
-    W1["Week 1<br>Aditi + Damanpreet"] --> W2["Week 2<br>Marco + Carolina"]
-    W2 --> W3["Week 3<br>Aditi + Damanpreet"]
-    W3 --> W4["Week 4<br>Marco + Carolina"]
+    W1["Week 1<br>A + B"] --> W2["Week 2<br>C + D"]
+    W2 --> W3["Week 3<br>A + B"]
+    W3 --> W4["Week 4<br>C + D"]
 ```
 
 Each person is on call every other week, and everyone on call changes at the same moment. This is the default.
@@ -73,12 +73,12 @@ The longest-serving person leaves, the next person joins.
 
 ```mermaid
 flowchart LR
-    W1["Week 1<br>Aditi + Damanpreet"] --> W2["Week 2<br>Damanpreet + Marco"]
-    W2 --> W3["Week 3<br>Marco + Carolina"]
-    W3 --> W4["Week 4<br>Carolina + Aditi"]
+    W1["Week 1<br>A + B"] --> W2["Week 2<br>B + C"]
+    W2 --> W3["Week 3<br>C + D"]
+    W3 --> W4["Week 4<br>D + A"]
 ```
 
-There is always one person who was already on call before the handoff, so nobody inherits an incident cold. Damanpreet carries week 1 into week 2; Marco carries week 2 into week 3.
+There is always one person who was already on call before the handoff, so nobody inherits an incident cold. B carries week 1 into week 2; C carries week 2 into week 3.
 {% endtab %}
 {% endtabs %}
 
@@ -94,7 +94,7 @@ Set the number to the layer's member count and the layer is **all hands**: every
 
 ### Gaps
 
-A gap — a deliberate "nobody is on call" slot you add to a layer with **Add gap** — is still a whole period with nobody on call, and a group carries across it. With three members, 2 people on call and a gap in the cycle, the walk runs: Aditi + Damanpreet, gap, Marco + Aditi, Damanpreet + Marco, gap, and so on.
+A gap — a deliberate "nobody is on call" slot you add to a layer with **Add gap** — is still a whole period with nobody on call, and a group carries across it. With three members A, B and C, 2 people on call and a gap in the cycle, the walk runs: A + B, gap, C + A, B + C, gap, and so on.
 
 Nobody is ever an empty seat inside a group. Either the group has people in it, or the period is a gap.
 
@@ -116,7 +116,7 @@ Click a group to open its details: the days, the handoff time, the layer, the sc
 - Two to five people: faces, first names, and "3 on call now".
 - Six or more: "8 people on call", broken down by position name, or by layer when positions are unnamed.
 
-**Up next** is the next moment the set of people on call changes, skipping gaps and handoffs that change nobody. One arrival still reads "Marco up next"; anything larger reads "Next change in 4 hours · Carolina & Marco".
+**Up next** is the next moment the set of people on call changes, skipping gaps and handoffs that change nobody. One arrival still reads "C up next"; anything larger reads "Next change in 4 hours · C & D".
 
 ### The header
 

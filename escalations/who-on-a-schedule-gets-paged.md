@@ -18,6 +18,8 @@ When an escalation step targets an on-call schedule that has [several people on 
 
 All three leave **who is on call** untouched. They only decide who this step alerts.
 
+The examples below use one schedule with three people on call at once — **A** in position 1 (Primary), **B** in position 2 (Secondary) and **C** in position 3 (Tertiary).
+
 {% tabs %}
 {% tab title="Everyone on call" %}
 Pages everyone on call, in position order. This is the default.
@@ -25,9 +27,9 @@ Pages everyone on call, in position order. This is the default.
 ```mermaid
 flowchart LR
     I([Incident]) --> L["Level 1<br>Everyone on call"]
-    L --> A["Aditi<br>Primary"]
-    L --> D["Damanpreet<br>Secondary"]
-    L --> M["Marco<br>Tertiary"]
+    L --> P1["A<br>Primary"]
+    L --> P2["B<br>Secondary"]
+    L --> P3["C<br>Tertiary"]
 ```
 
 All three are alerted at the same moment and all three become assignees on the incident. For a schedule with one person on call, that is one person — exactly as before.
@@ -42,13 +44,13 @@ Pages **one person per alert, taking turns**.
 
 ```mermaid
 flowchart LR
-    I1([Incident 1]) --> A1["Aditi<br>Primary"]
-    I2([Incident 2]) --> D1["Damanpreet<br>Secondary"]
-    I3([Incident 3]) --> M1["Marco<br>Tertiary"]
-    I4([Incident 4]) --> A2["Aditi<br>Primary — back to the start"]
+    I1([Incident 1]) --> T1["A<br>Primary"]
+    I2([Incident 2]) --> T2["B<br>Secondary"]
+    I3([Incident 3]) --> T3["C<br>Tertiary"]
+    I4([Incident 4]) --> T4["A<br>Primary — back to the start"]
 ```
 
-Aditi, Damanpreet and Marco are **all still on call** the whole time. Round robin shares the alerts out between them; it does not hand the pager from one to the next.
+A, B and C are **all still on call** the whole time. Round robin shares the alerts out between them; it does not hand the pager from one to the next.
 
 Two things worth knowing before you use it:
 
@@ -61,8 +63,8 @@ Pages whoever holds that position right now.
 
 ```mermaid
 flowchart LR
-    I([Incident]) --> L1["Level 1 pages Position 1<br>Primary — Aditi"]
-    L1 -->|"Not acknowledged<br>in 5 minutes"| L2["Level 2 pages Position 2<br>Secondary — Damanpreet"]
+    I([Incident]) --> L1["Level 1 pages Position 1<br>Primary — A"]
+    L1 -->|"Not acknowledged<br>in 5 minutes"| L2["Level 2 pages Position 2<br>Secondary — B"]
 ```
 
 This is how you get staged escalation on **one** schedule: level 1 pages the Primary, and level 2 pages the Secondary after your interval. Both people are on call the whole time; only the alert is staged.
@@ -77,7 +79,7 @@ The escalation policy editor marks a position no schedule layer fills any more, 
 
 ## What every mode shares
 
-- **Hover the control to see who it would alert right now** — `Aditi, Damanpreet, and Marco` for everyone, `Aditi → Damanpreet → Marco` for round robin, and the current holder for a position.
+- **Hover the control to see who it would alert right now** — `A, B, and C` for everyone, `A → B → C` for round robin, and the current holder for a position.
 - **Everyone the mode alerts becomes an assignee** on the incident.
 - **The step keeps its place, its wait and its assignee** whenever the schedule has anybody on call. The only person-level skip is a position nobody holds.
 - **A delayed step alerts whoever is on call when it fires**, not whoever was on call when the incident arrived.

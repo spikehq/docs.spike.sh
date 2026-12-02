@@ -16,7 +16,7 @@ Want a heads-up before your shift, not just when it starts? Set up [shift remind
 
 Spike sends personal notifications via phone call, SMS, WhatsApp, Telegram, and Email when your shift starts or ends.
 
-When you go on call beside other people, the shift start notice adds a sentence naming your position and who you are on call with — *"As Primary, with Damanpreet and Aditi."* When the position has no name, it reads *"With Damanpreet."* A person on call alone gets exactly the notice they always got.
+When you go on call beside other people, the shift start notice adds a sentence naming your position and who you are on call with — *"As Primary, with B and C."* When the position has no name, it reads *"With B."* A person on call alone gets exactly the notice they always got.
 
 To enable:
 
@@ -34,7 +34,7 @@ You can override these per schedule. Visit **On-call > Settings > My alerts**.
 
 Spike notifies a shared channel when any team member starts or ends their shift. This works with Slack, Microsoft Teams, and Discord.
 
-The message names the person's position where there is one: *"Amar is on-call for London L1 as Primary"*.
+The message names the person's position where there is one: *"A is on-call for London L1 as Primary"*.
 
 To enable:
 
@@ -90,9 +90,9 @@ The webhook payload includes details about the on-call schedule and the shift me
     },
     {
       "id": "6712a4c1b8e0f4471c3a0d55",
-      "firstName": "Aditi",
-      "lastName": "Rao",
-      "email": "aditi@example.com",
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "email": "janeroe@example.com",
       "position": 1,
       "positionLabel": "Secondary"
     }
@@ -138,9 +138,9 @@ The webhook payload includes details about the on-call schedule and the shift me
     },
     {
       "id": "6712a4c1b8e0f4471c3a0d55",
-      "firstName": "Aditi",
-      "lastName": "Rao",
-      "email": "aditi@example.com",
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "email": "janeroe@example.com",
       "position": 1,
       "positionLabel": "Secondary"
     }
