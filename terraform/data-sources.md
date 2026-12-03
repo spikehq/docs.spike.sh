@@ -120,6 +120,22 @@ data "spike_oncall_schedule" "payments_primary" {
 }
 ```
 
+From the next provider release, it also returns who is on call:
+
+* `active_shifts`: everyone on call now, in position order. Empty when nobody is on call.
+* `next_shifts`: everyone who goes on call next, in position order. These are the shifts that start at the earliest upcoming start within the next seven days.
+
+Each entry has `user_id`, `position` (counted from 0, so `0` is "Position 1" in the dashboard), `position_label` (null when the position has no name), `start` and `end`. `position_labels` returns the names the schedule gives its positions, in order. A schedule can have [more than one person on call](../oncall-schedules/more-than-one-person-on-call.md), so read the whole list rather than the first entry.
+
+```terraform
+output "payments_on_call_now" {
+  value = [
+    for shift in data.spike_oncall_schedule.payments_primary.active_shifts :
+    "${coalesce(shift.position_label, "Position ${shift.position + 1}")}: ${shift.user_id}"
+  ]
+}
+```
+
 {% hint style="info" %}
 The data source works against every Spike deployment. The [`spike_oncall_schedule` resource](resources.md#spike-oncall-schedule) needs two newer API routes, so until those are available this data source is the way to bring a schedule into your configuration.
 {% endhint %}

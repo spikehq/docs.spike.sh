@@ -69,6 +69,7 @@
   * [Create On-call schedule](oncall-schedules/create-on-call-schedule.md)
   * [Slots in schedules](oncall-schedules/introduction-to-slots-in-schedules.md)
   * [Layers in on-call schedules](oncall-schedules/introduction-to-layers-in-on-call-schedules.md)
+  * [More than one person on call](oncall-schedules/more-than-one-person-on-call.md)
   * [Override an on-call](oncall-schedules/override-an-on-call.md)
   * [Pause the rotation](oncall-schedules/pause-the-rotation.md)
   * [Notifications for on-call shifts](oncall-schedules/notifications-for-on-call-shifts.md)

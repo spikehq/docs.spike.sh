@@ -54,6 +54,7 @@ Key arguments:
 * `steps` (required): an ordered list. Each step has `targets` and an optional `escalate_after_minutes`.
 * Each target sets `via` (`phone`, `sms`, `email`, `whatsapp`, `telegram`, `push-notification`, `slack`, `msteams` or `discord`) and the field that goes with it, such as `user_id`, `oncall_schedule_id`, `channel_id` or `webhook_url`.
 * `delay_minutes`, `description`, `archive_replacement_policy_id`, `team_id` (optional).
+* A target with `oncall_schedule_id` can also set `mode` and `position`. See [Paging a schedule with more than one person on call](#paging-a-schedule-with-more-than-one-person-on-call).
 
 ```terraform
 resource "spike_escalation_policy" "checkout" {
@@ -79,6 +80,22 @@ Set `escalate_after_minutes` to at least `1` on every step but the last. The Spi
 {% endhint %}
 
 To let Terraform archive a policy that integrations or rules still use, set `archive_replacement_policy_id` to an active policy of the same team. Spike moves everything to that policy before archiving this one.
+
+### Paging a schedule with more than one person on call
+
+From the next provider release, a target with `oncall_schedule_id` takes `mode` and `position`. They choose who to page when the schedule has [more than one person on call](../oncall-schedules/more-than-one-person-on-call.md).
+
+* `mode` (optional): `everyone` (the default) pages everyone on call. `round-robin` pages one person per alert, taking turns in position order. If that person does not answer, nobody else on the schedule is paged and the next step takes over. `position` pages whoever holds `position` now.
+* `position` (optional): required with `mode = "position"` and refused with any other mode. It counts from 0, so `0` is "Position 1" in the dashboard. A position that no layer of the schedule reaches pages nobody, and the provider warns about it.
+
+```terraform
+targets = [
+  { via = "phone", oncall_schedule_id = data.spike_oncall_schedule.payments_primary.id, mode = "position", position = 0 },
+  { via = "phone", oncall_schedule_id = data.spike_oncall_schedule.platform_primary.id, mode = "round-robin" },
+]
+```
+
+A target without `mode` reads as `everyone`, so a mode changed in the dashboard shows as drift. `mode` and `position` cannot be set on any other target.
 
 [Full reference](https://registry.terraform.io/providers/spikehq/spike/latest/docs/resources/escalation_policy)
 
@@ -181,7 +198,7 @@ Only a `POST` carries the incident as the request body. `headers` are sent with 
 
 ## spike\_oncall\_schedule
 
-An on-call schedule is one or more ordered rotation `layers` that decide who is on call at any moment. A later layer overrides an earlier one. Escalation policies page a schedule's current on-call person by referencing its id.
+An on-call schedule is one or more ordered rotation `layers` that decide who is on call at any moment. A later layer overrides an earlier one. Escalation policies page the people currently on call on a schedule by referencing its id.
 
 Key arguments:
 
@@ -216,6 +233,31 @@ This resource needs two Spike API routes (`GET /on-calls/:id/config` and `DELETE
 {% endhint %}
 
 Editing, adding or removing a layer makes Spike regenerate that layer's shifts, which pages whoever the layer currently has on call. Terraform warns which layers a plan will regenerate. Terraform cannot express rotation gaps or a layer with a fixed start or end date, so manage schedules that rely on those in the dashboard.
+
+### More than one person on call in a layer
+
+From the next provider release, each layer takes three optional arguments for [more than one person on call](../oncall-schedules/more-than-one-person-on-call.md):
+
+* `concurrency`: how many people the layer puts on call at once, from `1` (the default) to the number of `users`. More than one needs a Spike plan that includes it (Business, Enterprise, Early adopter or the free trial). On another plan Spike refuses the apply.
+* `position_labels`: names for the positions, in position order, so the first name is "Position 1". At most `concurrency` names. An empty string leaves a position unnamed. Names must not start or end with a space. Defaults to `[]`.
+* `position_handoff`: `together` (the default) changes the whole group at each handoff. `staggered` changes one person at each handoff.
+
+```terraform
+{
+  users            = [data.spike_user.ada.id, data.spike_user.ben.id, data.spike_user.cy.id]
+  rotation         = { length = 1, unit = "weeks", handoff = "09:00", handoff_day = "monday" }
+  concurrency      = 2
+  position_labels  = ["Primary", "Secondary"]
+  position_handoff = "staggered"
+}
+```
+
+When one of these is unset, a new layer takes the default and an existing layer keeps the value Spike stores. Removing the attribute from your configuration does not reset it, so set the default explicitly to go back. Layers are matched by their place in `layers`, so set these arguments on every layer when any layer uses them.
+
+The schedule itself also takes an optional `position_labels`, which names the schedule's positions in order: the first name is "Position 1". A schedule name wins over a layer's `position_labels`. An empty string leaves that position to the layer's name. It needs the next Spike API deployment.
+
+* Left unset, Terraform does not manage the schedule's names. Names set in the dashboard show in the state without a planned change.
+* Once set, Terraform manages them, and a change made in the dashboard shows as drift. `[]` clears them. Removing the attribute keeps the last names.
 
 [Full reference](https://registry.terraform.io/providers/spikehq/spike/latest/docs/resources/oncall_schedule)
 

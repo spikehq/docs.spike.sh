@@ -35,6 +35,10 @@ Layers are ordered sequentially. When two layers share overlapping time windows,
 Layer order matters. If your weekend layer is Layer 1 and your weekday layer is Layer 2, the weekend layer will never take effect because Layer 2 always takes precedence. There is no limit on the number of layers in a single schedule.
 {% endhint %}
 
+## More than one person on call in a layer
+
+A layer can put more than one person on call at the same time, for example a primary and a secondary. Set **On call at once** in the layer, and name the positions in the **Position names** card under the layers. Position names belong to the schedule, so Position 1 has the same name on every layer. [Learn more](more-than-one-person-on-call.md)
+
 ## FAQs
 
 ### Can I add a layer temporarily?
@@ -48,3 +52,7 @@ There is no limit. That said, too many layers can make the schedule hard to foll
 ### How many members can be added in one layer?
 
 There is no limit.
+
+### Can more than one member of a layer be on call at the same time?
+
+Yes, on the Business, Enterprise and Early adopter plans, and during the free trial. See [More than one person on call](more-than-one-person-on-call.md).
