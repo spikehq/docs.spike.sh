@@ -99,6 +99,7 @@ The [Spike API](https://docs.spike.sh/spike-api-docs) lists everyone on call:
 - `nextShifts` lists everyone on call next, in position order.
 - Each entry has a `position` (0-based, so Position 1 is `0`) and a `positionLabel`.
 - A layer has `concurrency` (people on call at once), `positionLabels` and `positionHandoff` (`together` or `staggered`).
+- A schedule has `positionLabels`, the names of its positions. `POST /on-calls` and `PUT /on-calls/{id}` accept it. On `PUT`, leaving it out keeps the names and `[]` clears them.
 
 {% hint style="warning" %}
 On 8 March 2027, Spike will remove three keys from every API response. They only show the first position.
@@ -109,6 +110,8 @@ On 8 March 2027, Spike will remove three keys from every API response. They only
 
 Update your scripts and integrations before that date.
 {% endhint %}
+
+The `activeShift` key of `GET /on-calls/am-i-on-call` is also deprecated and will be removed in a future release. Spike will announce the date. Read `activeOncallShifts` instead: it lists the person's own shifts that are on call now, each with its `oncall`, `position` and `positionLabel`. To see who else is on call on one of those schedules, read `activeShifts` from `GET /on-calls/{id}`.
 
 ## FAQs
 

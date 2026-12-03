@@ -125,7 +125,7 @@ From the next provider release, it also returns who is on call:
 * `active_shifts`: everyone on call now, in position order. Empty when nobody is on call.
 * `next_shifts`: everyone who goes on call next, in position order. These are the shifts that start at the earliest upcoming start within the next seven days.
 
-Each entry has `user_id`, `position` (counted from 0, so `0` is "Position 1" in the dashboard), `position_label` (null when the position has no name), `start` and `end`. A schedule can have [more than one person on call](../oncall-schedules/more-than-one-person-on-call.md), so read the whole list rather than the first entry.
+Each entry has `user_id`, `position` (counted from 0, so `0` is "Position 1" in the dashboard), `position_label` (null when the position has no name), `start` and `end`. `position_labels` returns the names the schedule gives its positions, in order. A schedule can have [more than one person on call](../oncall-schedules/more-than-one-person-on-call.md), so read the whole list rather than the first entry.
 
 ```terraform
 output "payments_on_call_now" {

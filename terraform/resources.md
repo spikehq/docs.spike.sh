@@ -254,7 +254,10 @@ From the next provider release, each layer takes three optional arguments for [m
 
 When one of these is unset, a new layer takes the default and an existing layer keeps the value Spike stores. Removing the attribute from your configuration does not reset it, so set the default explicitly to go back. Layers are matched by their place in `layers`, so set these arguments on every layer when any layer uses them.
 
-Position names that a schedule sets in the dashboard are not visible to Terraform and are not managed by it. Where they exist, Spike shows them instead of a layer's `position_labels`.
+The schedule itself also takes an optional `position_labels`, which names the schedule's positions in order: the first name is "Position 1". A schedule name wins over a layer's `position_labels`. An empty string leaves that position to the layer's name. It needs the next Spike API deployment.
+
+* Left unset, Terraform does not manage the schedule's names. Names set in the dashboard show in the state without a planned change.
+* Once set, Terraform manages them, and a change made in the dashboard shows as drift. `[]` clears them. Removing the attribute keeps the last names.
 
 [Full reference](https://registry.terraform.io/providers/spikehq/spike/latest/docs/resources/oncall_schedule)
 
