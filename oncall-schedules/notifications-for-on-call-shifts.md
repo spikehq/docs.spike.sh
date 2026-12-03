@@ -26,11 +26,13 @@ To enable:
 You can override these per schedule. Visit **On-call > Settings > My alerts**.
 {% endhint %}
 
+When more than one person is on call on the schedule, the notification names the others and your position, for example "As Primary, with Ben and Cleo." See [More than one person on call](more-than-one-person-on-call.md).
+
 ## Team notifications
 
 <figure><img src="../.gitbook/assets/oncall/oncall-notifications-slack-1.png" alt="Slack notifications for on-call shift start and end"><figcaption><p>Slack notifications when any team member's shift starts or ends.</p></figcaption></figure>
 
-Spike notifies a shared channel when any team member starts or ends their shift. This works with Slack, Microsoft Teams, and Discord.
+Spike notifies a shared channel when any team member starts or ends their shift. This works with Slack, Microsoft Teams, and Discord. When a position has a name, the message names it after the person, for example "Ana Silva is on-call for Backend as Primary".
 
 To enable:
 
@@ -54,6 +56,11 @@ If one shift ends and another begins immediately, Spike triggers both the end an
 
 The webhook payload includes details about the on-call schedule and the shift member.
 
+- `users` lists everyone on call on the schedule after the change, in position order. Each person has a `position` (0-based, so Position 1 is `0`) and a `positionLabel` (the position's name, or `null`).
+- `oncall.shift.position` and `oncall.shift.positionLabel` name the position of the person in `user`.
+
+For a schedule with one person on call, `users` holds one person, in position `0`. See [More than one person on call](more-than-one-person-on-call.md).
+
 {% tabs %}
 {% tab title="Shift starts payload" %}
 ```
@@ -69,6 +76,24 @@ The webhook payload includes details about the on-call schedule and the shift me
     "lastName": "Doe",
     "email": "johndoe@example.com"
   },
+  "users": [
+    {
+      "id": "660bb3f8324701c2f2e24c98",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "johndoe@example.com",
+      "position": 0,
+      "positionLabel": "Primary"
+    },
+    {
+      "id": "660bb3f8324701c2f2e24c99",
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "email": "janeroe@example.com",
+      "position": 1,
+      "positionLabel": "Secondary"
+    }
+  ],
   "oncall": {
     "id": "67a20db2c9f79829b51fbf80",
     "name": "Weekday after office hours rotation",
@@ -76,7 +101,9 @@ The webhook payload includes details about the on-call schedule and the shift me
     "shift": {
       "id": "67f3c5e9f6dd8715782cc7b2",
       "start": "2025-05-26T10:23:20.294Z", <-- times in UTC
-      "end": "2025-05-26T18:30:00.000Z"
+      "end": "2025-05-26T18:30:00.000Z",
+      "position": 0,
+      "positionLabel": "Primary"
     }
   }
 }
@@ -97,6 +124,24 @@ The webhook payload includes details about the on-call schedule and the shift me
     "lastName": "Doe",
     "email": "johndoe@example.com"
   },
+  "users": [ <-- everyone on call after John's shift ended
+    {
+      "id": "660bb3f8324701c2f2e24c99",
+      "firstName": "Jane",
+      "lastName": "Roe",
+      "email": "janeroe@example.com",
+      "position": 0,
+      "positionLabel": "Primary"
+    },
+    {
+      "id": "660bb3f8324701c2f2e24c9a",
+      "firstName": "Sam",
+      "lastName": "Lee",
+      "email": "samlee@example.com",
+      "position": 1,
+      "positionLabel": "Secondary"
+    }
+  ],
   "oncall": {
     "id": "67a20db2c9f79829b51fbf80",
     "name": "Weekday after office hours rotation",
@@ -104,7 +149,9 @@ The webhook payload includes details about the on-call schedule and the shift me
     "shift": {
       "id": "67f3c5e9f6dd8715782cc7b2",
       "start": "2025-05-26T10:23:20.294Z", <-- times in UTC
-      "end": "2025-05-26T18:30:00.000Z"
+      "end": "2025-05-26T18:30:00.000Z",
+      "position": 0,
+      "positionLabel": "Primary"
     }
   }
 }

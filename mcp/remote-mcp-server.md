@@ -51,6 +51,8 @@ Check schedules, see who's carrying the pager, and set up rotations:
 > "Set up a day/night on-call: Ada & Ben 9am-9pm, Cy & Dana overnight."
 >
 > "Override tomorrow's morning shift with me."
+>
+> "Put a primary and a secondary on call together on the backend schedule, and page only the primary first."
 
 The schedule and layer tools take a per-layer restriction (a daily window or weekly day/time ranges), so day/night and weekday-only rotations are a single request.
 
@@ -227,6 +229,19 @@ For analytical questions, follow the stats → list → show pattern:
 
 This is far more efficient than paginating through incidents one by one.
 
+### More than one person on call
+
+A layer can put more than one person on call at once, for example a primary and a secondary. See [More than one person on call](../oncall-schedules/more-than-one-person-on-call.md).
+
+* **Layers.** `create_oncall_schedule` (per layer), `add_oncall_layer` and `update_oncall_layer` take `concurrency` (people on call at once, at most the layer's users), `position_labels` (names for the positions, position 0 first) and `position_handoff` (`together` or `staggered`). An update that leaves them out keeps the stored values.
+* **Plans.** More than one person on call at once needs the Business, Enterprise or Early adopter plan, or the free trial. On other plans the tool returns the plan's refusal message.
+* **Schedule position names.** `position_labels` on `create_oncall_schedule` and `update_oncall_schedule` names the positions for the whole schedule. It works on an OAuth connection only. With an API key, name the positions on each layer instead.
+* **Escalation steps.** In `create_escalation_policy` and `update_escalation_policy`, a step that alerts a schedule takes `oncall_mode`: `everyone` on call (the default), `round-robin` (one person per alert, taking turns) or `position`. With `position`, set `oncall_position`. It is 0-based, so `0` is Position 1.
+* **Editing a policy.** `update_escalation_policy` keeps each schedule step's stored mode unless you set one. If the stored policy alerts the same schedule in two different ways, the tool asks you to set the mode explicitly.
+* **Reads.** `who_is_on_call`, `get_active_shift`, `get_schedule`, `who_is_on_call_next`, `list_schedules` and `check_user_on_call` list everyone on call (or on call next), each with their position. `who_owns_incident` shows whom each step reaches, and whom the incident's schedule alerts actually went to.
+
+The server reads the API's `activeShifts` and `nextShifts`, so it keeps working after the Spike API removes the single-person keys on 8 March 2027.
+
 ### Use the right identifier
 
 Identifiers in Spike are **not interchangeable**. This is the single commonest cause of a failed tool call. Each tool's description says where its IDs come from; the rules are:
@@ -239,6 +254,7 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 | `get_service`, `update_service` | Service **`counterId`** (a number) from `list_services` |
 | Escalation policy / alert rule | The entity **`_id`** from its `list_*` tool |
 | `remove_override` | The override **`id`** from `list_overrides` |
+| `oncall_position`, a shift's `position` | The **0-based** position (`0` is Position 1) |
 
 ## Security and privacy
 
