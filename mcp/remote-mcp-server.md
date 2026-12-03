@@ -237,7 +237,8 @@ A layer can put more than one person on call at once, for example a primary and 
 * **Plans.** More than one person on call at once needs the Business, Enterprise or Early adopter plan, or the free trial. On other plans the tool returns the plan's refusal message.
 * **Schedule position names.** `position_labels` on `create_oncall_schedule` and `update_oncall_schedule` names the positions for the whole schedule. An update that leaves it out keeps the names, and `[]` clears them. If the Spike API did not save the names, the tool returns a warning.
 * **Escalation steps.** In `create_escalation_policy` and `update_escalation_policy`, a step that alerts a schedule takes `oncall_mode`: `everyone` on call (the default), `round-robin` (one person per alert, taking turns) or `position`. With `position`, set `oncall_position`. It is 0-based, so `0` is Position 1.
-* **Editing a policy.** `update_escalation_policy` keeps what you leave out: the policy's delay, each alert's interval (matched by who it alerts and how) and a schedule alert's mode. Send a value to change it, including `0` or `everyone`. If the stored policy alerts the same schedule in two different ways, the tool asks you to set the mode explicitly.
+* **Slack, Microsoft Teams and Discord steps.** A step that alerts a channel takes `channel_id` or `channel_name`, both from `list_messaging_channels`. Discord channels are found by name only. A Slack step can also take a `mention`: `here`, `channel`, a member ID, or `none`. Webhook addresses are never shown.
+* **Editing a policy.** `update_escalation_policy` keeps what you leave out: the policy's delay, each alert's interval (matched by who it alerts and how), a schedule alert's mode, and a channel alert's channel and mention. Send a value to change it, including `0` or `everyone`. If the stored policy alerts the same schedule in two different ways, or uses more than one channel of the same app, the tool asks you to set it explicitly.
 * **Reads.** `who_is_on_call`, `get_active_shift`, `get_schedule`, `who_is_on_call_next`, `list_schedules` and `check_user_on_call` list everyone on call (or on call next), each with their position. `who_owns_incident` shows whom each step reaches, and whom the incident's schedule alerts actually went to.
 
 The server reads the API's `activeShifts` and `nextShifts`, so it keeps working after the Spike API removes the single-person keys on 8 March 2027.
@@ -265,7 +266,7 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 
 ## Available tools
 
-51 tools are available with an API key; 59 with OAuth. Tools marked **OAuth only** need a real user identity and appear only on a signed-in connection.
+52 tools are available with an API key; 60 with OAuth. Tools marked **OAuth only** need a real user identity and appear only on a signed-in connection.
 
 **Discovery**
 
@@ -277,6 +278,7 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 | `list_integration_types` | List available integration types |
 | `list_escalation_policies` | List escalation policies |
 | `list_services` | List services |
+| `list_messaging_channels` | List the Slack, Microsoft Teams or Discord channels an escalation step can alert |
 | `get_integration` | Full integration details |
 | `get_service` | Full service details |
 | `get_escalation_policy` | Full escalation policy details |
