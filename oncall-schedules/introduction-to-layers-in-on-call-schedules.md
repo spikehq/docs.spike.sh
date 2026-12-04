@@ -4,7 +4,7 @@ description: Layers let you stack multiple on-call configurations within a singl
 
 # Layers in on-call schedules
 
-Each on-call schedule can have one or more layers. Every layer has its own members, rotation, handoff times, slots, and the number of people it puts on call at once. When two layers overlap, the higher-numbered layer takes over.
+Each on-call schedule can have one or more layers. Every layer has its own members, rotation, handoff times, and slots. When two layers overlap, the higher-numbered layer takes over.
 
 ## Example: weekday and weekend coverage
 
@@ -35,14 +35,6 @@ Layers are ordered sequentially. When two layers share overlapping time windows,
 Layer order matters. If your weekend layer is Layer 1 and your weekday layer is Layer 2, the weekend layer will never take effect because Layer 2 always takes precedence. There is no limit on the number of layers in a single schedule.
 {% endhint %}
 
-## How many people a layer puts on call
-
-Each layer also decides **how many people it puts on call at the same time**, and how that group changes at a handoff. One person is the default. A layer can put several people on call at once, each holding a named position like Primary or Secondary.
-
-The number belongs to the layer, so a weekday layer and a weekend layer can put different numbers of people on call. The **position names** belong to the schedule and are shared by every layer in it, so position 1 means the same thing whichever layer is currently on call.
-
-See [Multiple people on call at once](multiple-people-on-call-at-once.md).
-
 ## FAQs
 
 ### Can I add a layer temporarily?
@@ -56,7 +48,3 @@ There is no limit. That said, too many layers can make the schedule hard to foll
 ### How many members can be added in one layer?
 
 There is no limit.
-
-### How many people can one layer put on call at once?
-
-As many as it has members, and no more — a layer with two members cannot put three people on call. See [Multiple people on call at once](multiple-people-on-call-at-once.md).

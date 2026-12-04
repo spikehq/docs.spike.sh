@@ -23,8 +23,6 @@ Navigate to the [Escalations section](https://app.spike.sh/escalations) on the d
 2. Add one or more escalation levels.
 3. Set a timeout for each level. This is how long Spike waits before escalating to the next level if the incident isn't acknowledged or resolved.
 
-When a level alerts an on-call schedule, pick who on that schedule to alert — everyone on call, round robin between them, or one named position. See [Who on a schedule gets paged](who-on-a-schedule-gets-paged.md).
-
 <figure><img src="../.gitbook/assets/escalations/escalations-create-policy-example-1.png" alt="An example escalation policy in Spike"><figcaption><p>An example escalation policy with two levels.</p></figcaption></figure>
 
 {% hint style="info" %}
