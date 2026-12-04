@@ -43,8 +43,6 @@ You can choose what to sync:
 
 - **All my shifts across all on-call schedules**: every upcoming shift you are responsible for, regardless of schedule.
 - **My shifts for one on-call schedule**: your upcoming shifts in a specific schedule, useful when you're part of multiple schedules.
-
-On a layer that puts [several people on call at once](../multiple-people-on-call-at-once.md) with the **one at a time** handoff, your shift stays one continuous event across a handoff. You get one entry for the whole time you are on call, not one per handoff.
 - **All team members' shifts in one on-call schedule**: see who is on-call and who will be on-call at any time from your calendar.
 
 ## How calendar sync works

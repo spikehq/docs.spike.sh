@@ -187,9 +187,6 @@ Key arguments:
 
 * `name` (required).
 * `layers` (required): each layer has `users` (in rotation order), a `rotation` (`length` and `unit`, with an optional `handoff` and `handoff_day`), and an optional `restriction` that limits it to certain hours.
-* `concurrency` (optional, per layer): how many people the layer puts on call at once. An integer from 1 up to the number of `users`. Defaults to 1.
-* `position_handoff` (optional, per layer): `together` (the default) to change the whole group at each handoff, or `staggered` to swap one person at a time. Only meaningful when `concurrency` is above 1 and below the number of `users`.
-* `position_labels` (optional, per layer): names for the positions, by order. May be shorter than `concurrency`; the rest stay unnamed.
 * `timezone`, `team_id` (optional).
 
 ```terraform
@@ -201,14 +198,6 @@ resource "spike_oncall_schedule" "payments_primary" {
     {
       users    = [data.spike_user.ada.id, data.spike_user.ben.id]
       rotation = { length = 1, unit = "weeks", handoff = "09:00", handoff_day = "monday" }
-    },
-    {
-      # Two people on call at once, swapping one at a time each week
-      users            = [data.spike_user.ada.id, data.spike_user.ben.id, data.spike_user.cy.id]
-      rotation         = { length = 1, unit = "weeks", handoff = "09:00", handoff_day = "monday" }
-      concurrency      = 2
-      position_handoff = "staggered"
-      position_labels  = ["Primary", "Secondary"]
     },
     {
       users    = [data.spike_user.ada.id]
@@ -225,8 +214,6 @@ resource "spike_oncall_schedule" "payments_primary" {
 {% hint style="warning" %}
 This resource needs two Spike API routes (`GET /on-calls/:id/config` and `DELETE /on-calls/:id`) that older deployments do not have yet. Against an older Spike API, reads and destroys fail with a clear "unknown route" error. Until the routes are available, reference a schedule you created in the dashboard with the [`spike_oncall_schedule` data source](data-sources.md#spike-oncall-schedule) instead.
 {% endhint %}
-
-Leaving `concurrency`, `position_handoff` or `position_labels` out of a layer keeps whatever is already stored, so a configuration written before positions existed never resets them. Raising a layer above one person on call needs the Business plan or higher; the API refuses it with a 403 otherwise. See [Multiple people on call at once](../oncall-schedules/multiple-people-on-call-at-once.md).
 
 Editing, adding or removing a layer makes Spike regenerate that layer's shifts, which pages whoever the layer currently has on call. Terraform warns which layers a plan will regenerate. Terraform cannot express rotation gaps or a layer with a fixed start or end date, so manage schedules that rely on those in the dashboard.
 

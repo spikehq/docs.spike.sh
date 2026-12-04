@@ -46,7 +46,6 @@
 
 * [Escalation policies](escalations/introduction-to-escalations.md)
 * [How to create an escalation policy](escalations/how-to-create-an-escalation-policy.md)
-* [Who on a schedule gets paged](escalations/who-on-a-schedule-gets-paged.md)
 * [Repeat escalations](escalations/repeat-escalations.md)
 * [Archive escalation policy](escalations/archive-escalation-policy.md)
 
@@ -70,8 +69,6 @@
   * [Create On-call schedule](oncall-schedules/create-on-call-schedule.md)
   * [Slots in schedules](oncall-schedules/introduction-to-slots-in-schedules.md)
   * [Layers in on-call schedules](oncall-schedules/introduction-to-layers-in-on-call-schedules.md)
-  * [Multiple people on call at once](oncall-schedules/multiple-people-on-call-at-once.md)
-  * [Primary and Secondary on one schedule](oncall-schedules/primary-and-secondary-on-call.md)
   * [Override an on-call](oncall-schedules/override-an-on-call.md)
   * [Pause the rotation](oncall-schedules/pause-the-rotation.md)
   * [Notifications for on-call shifts](oncall-schedules/notifications-for-on-call-shifts.md)
