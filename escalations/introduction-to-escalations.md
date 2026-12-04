@@ -14,6 +14,8 @@ Each policy has one or more levels. After Spike sends alerts at the first level,
 
 You can alert multiple people at the same level, across different channels or the same one. You can configure the timeout between levels and create as many levels as you need.
 
+When a level targets an on-call schedule that has [several people on call at once](../oncall-schedules/multiple-people-on-call-at-once.md), the step also chooses which of them to alert: everyone on call, one person at a time by round robin, or one named position. See [Who on a schedule gets paged](who-on-a-schedule-gets-paged.md).
+
 <figure><img src="../.gitbook/assets/escalations/escalations-intro-two-levels-1.png" alt="Escalation policy with two levels in Spike"><figcaption><p>An escalation policy with two levels and a 5-minute timeout.</p></figcaption></figure>
 
 {% hint style="info" %}

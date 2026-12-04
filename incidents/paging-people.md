@@ -74,7 +74,7 @@ Calling from an incident needs the **Business plan or higher**. On other plans t
 **You cannot call a group.** @everyone, a whole team and a team's on-call have no **Phone call** button at all. A single on-call schedule does: it resolves to whoever holds that pager, which is one person.
 
 {% hint style="info" %}
-If a schedule has several layers running at the same time, more than one person is on call — and a call to that schedule rings each of them.
+If more than one person is on call for a schedule — because a layer puts [several people on call at once](../oncall-schedules/multiple-people-on-call-at-once.md), or because several layers are running at the same time — a call to that schedule rings each of them.
 {% endhint %}
 
 ### When a call can't go out

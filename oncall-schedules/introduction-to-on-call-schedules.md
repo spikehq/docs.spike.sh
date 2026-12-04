@@ -8,7 +8,13 @@ On-call schedules define who responds to incidents and when. Spike rotates your 
 
 <figure><img src="../.gitbook/assets/On-call calendar.gif" alt="Example of daily rotation among 2 members on Spike"><figcaption><p>Example of daily rotation among 2 members.</p></figcaption></figure>
 
+A schedule can put one person on call, or [several people at once](multiple-people-on-call-at-once.md) in named positions like Primary and Secondary.
+
 ## FAQs
+
+### Can two people be on call at the same time?
+
+Yes. A layer can put several people on call at once, each holding a named position. See [Multiple people on call at once](multiple-people-on-call-at-once.md).
 
 ### Who should use on-call schedules?
 

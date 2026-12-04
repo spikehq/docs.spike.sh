@@ -6,12 +6,13 @@ description: "Step-by-step guide to setting up an on-call schedule in Spike to d
 
 ## Key components
 
-Every on-call schedule is built from layers (covered on the next page). Each layer has four components:
+Every on-call schedule is built from layers (covered on the next page). Each layer has five components:
 
 1. **Team members**: the people who will be on-call
 2. **Rotation**: how long each on-call shift lasts
 3. **Handoff**: the time of day when the shift rotates to the next person
-4. **Slots**: optional time windows within a shift (covered separately)
+4. **People on call at once**: one by default, or [several in named positions](multiple-people-on-call-at-once.md)
+5. **Slots**: optional time windows within a shift (covered separately)
 
 ## Create a schedule
 
