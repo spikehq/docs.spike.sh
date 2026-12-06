@@ -121,6 +121,10 @@ The escalation step that uses the schedule finds nobody on call and is skipped. 
 
 During a break, the on-call indicator in the dashboard header, the `/oncall` command in Slack and the Spike MCP server show the schedule as paused, with the time it resumes.
 
+### What if only one person is away?
+
+Use a break when the whole team is off together. When one person is away, they schedule their own [out of office](../alerts/personal-alerts-management/out-of-office.md) and choose **Skip them and pass to the next person**. Their place leaves the rotation for those dates and it closes up over everybody who is present, so the schedule stays covered.
+
 ### Can I pause one layer only?
 
 No. A break pauses the whole schedule, with every layer in it. To change one layer only, use an [override](override-an-on-call.md) or edit the [layer](introduction-to-layers-in-on-call-schedules.md).

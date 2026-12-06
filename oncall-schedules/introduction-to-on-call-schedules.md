@@ -21,3 +21,7 @@ Admins and members can both create and edit schedules. Use fine-grained access c
 ### Does being on-call mean I receive all alerts?
 
 No. You receive alerts only from escalation policies that include you. Being on-call doesn't automatically route all incidents to you.
+
+### What happens when someone on the schedule is away?
+
+They choose when they schedule their [out of office](../alerts/personal-alerts-management/out-of-office.md): stay on the rotation with their alerts silenced, offload their shifts to one colleague, or skip their shifts so the rotation closes up over everybody who is present. When the whole team is off together, [pause the rotation](pause-the-rotation.md) instead.
