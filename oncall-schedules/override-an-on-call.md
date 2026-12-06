@@ -41,6 +41,14 @@ No. Each override covers one user. Add separate overrides for each member you wa
 
 Yes. Team members involved in the override receive notifications about the change.
 
+### Can I see who is away before I pick someone?
+
+Yes. The picker marks anybody whose [out of office](../alerts/personal-alerts-management/out-of-office.md) covers the dates you've chosen, so you don't hand a shift to someone on holiday.
+
+### Do overrides and out of office interfere with each other?
+
+No. An override always names one person covering a specific window, and it wins. If somebody skips their on-call shifts while away, that doesn't change an existing override, and you can still add an override on a shift the rotation moved.
+
 ### Who can add or remove overrides?
 
 Anyone without a Viewer role can add and delete overrides. This permission is fixed and cannot be customized.

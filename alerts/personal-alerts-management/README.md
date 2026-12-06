@@ -6,13 +6,13 @@ description: "Manage how, when, and where you receive incident alerts in Spike t
 
 Spike gives you full control over your personal alert preferences. Configure how alerts reach you during office hours, outside office hours, and when you're away.
 
-For example, when you're out of office, you can configure Spike to stop sending alerts. You can also reassign responsibilities to another team member when you're off duty.
+For example, when you're out of office, Spike stops sending you alerts. You also choose what happens to your on-call shifts while you're away — leave them, hand them to a colleague, or skip them so the rotation carries on without you.
 
 ## Example configurations
 
 - **During office hours**: Route all phone call alerts to app notifications.
 - **Outside office hours**: Prefer receiving alerts via SMS, WhatsApp, or Telegram.
-- **Out of office**: Forward all alerts to another team member.
+- **Out of office**: Skip your on-call shifts for those dates, or forward them to another team member.
 
 ## Explore
 
