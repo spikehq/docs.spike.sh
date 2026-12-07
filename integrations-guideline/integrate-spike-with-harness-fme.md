@@ -87,7 +87,7 @@ In Spike, go to **Integrations → Add integration → Harness FME**, attach it 
 Harness does not document what **Send Test Message** posts. If it names no flag, metric or environment, Spike opens an incident titled `Harness FME alert with no details`. Run the test before you attach a live escalation policy, or expect one incident to acknowledge and resolve afterwards.
 {% endhint %}
 
-These steps follow Harness's [metric alert webhook setup docs](https://developer.harness.io/docs/feature-management-experimentation/api/webhooks/metric-alerts). If a label in your account differs, follow the closest equivalent there.
+These steps follow Harness's [metric alert webhook setup docs](https://developer.harness.io/feature-management-experimentation/management-and-administration/api-best-practices/webhooks/metric-alerts). If a label in your account differs, follow the closest equivalent there.
 
 ## Step 3 — Make sure alerts are switched on
 

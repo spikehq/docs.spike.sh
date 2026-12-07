@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with SnappyFlow
 
-[SnappyFlow](https://snappyflow.io) is a full-stack observability platform. Its alerts watch metrics for your projects and applications and notify a channel when an alert is violated. Point a webhook notification channel at a Spike integration URL and a violated SnappyFlow alert pages your on-call rotation.
+[SnappyFlow](https://www.snappyflow.io/) is a full-stack observability platform. Its alerts watch metrics for your projects and applications and notify a channel when an alert is violated. Point a webhook notification channel at a Spike integration URL and a violated SnappyFlow alert pages your on-call rotation.
 
 {% hint style="warning" %}
 SnappyFlow decides what its webhook sends; the channel form has no body, method or content-type settings. SnappyFlow does not publish that payload, so the field names Spike reads (below) are Spike's best reading of the labels SnappyFlow shows in its alert screens, not yet checked against a real delivery. After setup, open the first incident in Spike and look at its payload. If the fields differ, [tell us](mailto:support@spike.sh) and we will adjust the integration.

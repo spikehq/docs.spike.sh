@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with IBM NS1 Connect
 
-[IBM NS1 Connect](https://www.ns1.com) is a managed DNS and traffic management platform. Its monitoring jobs check an endpoint on a schedule from several regions, using a ping, TCP, HTTP or DNS check, and drive DNS failover from the result.
+[IBM NS1 Connect](https://www.ibm.com/products/ns1-connect) is a managed DNS and traffic management platform. Its monitoring jobs check an endpoint on a schedule from several regions, using a ping, TCP, HTTP or DNS check, and drive DNS failover from the result.
 
 A monitoring job can also notify you when its status changes. Add a webhook notifier that points at a Spike integration URL, put it in a notifier list, and a failing job pages your on-call rotation. When the job comes back up, the incident resolves itself.
 

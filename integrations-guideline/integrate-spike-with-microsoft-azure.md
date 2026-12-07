@@ -14,7 +14,7 @@ Make sure to add the Azure integration and copy the webhook.
 &#x20;
 
 {% hint style="success" %}
-Azure Integration on Spike is capable of integrating with Azure Services like [**VMs, Application Insights** and more](https://azure.microsoft.com/en-in/services/).
+Azure Integration on Spike is capable of integrating with Azure Services like [**VMs, Application Insights** and more](https://azure.microsoft.com/en-in/products/).
 {% endhint %}
 
 

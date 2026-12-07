@@ -9,7 +9,7 @@ description: >-
 
 ### Overview
 
-[Airbrake.io](https://airbrake.io) offers detailed error monitoring and performance management for your applications, helping teams detect, diagnose, and resolve issues in real-time. With detailed error reports, Airbrake.io helps maintain application's optimal performance and reliability.
+[Airbrake.io](https://www.airbrake.io) offers detailed error monitoring and performance management for your applications, helping teams detect, diagnose, and resolve issues in real-time. With detailed error reports, Airbrake.io helps maintain application's optimal performance and reliability.
 
 ### Incident alerts from Airbrake.io
 
@@ -20,7 +20,7 @@ With the Spike integration, you can receive real-time alerts for various inciden
 * Exception handling problems
 * and much more
 
-This integration allows you to stay alert to all incidents triggered by [Airbrake.io](https://airbrake.io) for immediate incident response and resolution.
+This integration allows you to stay alert to all incidents triggered by [Airbrake.io](https://www.airbrake.io) for immediate incident response and resolution.
 
 {% hint style="info" %}
 Spike will automatically group repeated incidents and also suppress alerts while incident is open. You can set up [alert rules](https://docs.spike.sh/alerts/alert-rules) to determine incident severity and take actions accordingly. Auto-resolution is not supported.

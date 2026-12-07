@@ -9,7 +9,7 @@ description: >-
 
 ## Overview
 
-[Cloudflare](https://cloudflare.com) is a leading web infrastructure and website security company, offering services such as content delivery network (CDN), DDoS mitigation, internet security, and distributed domain name server (DNS) services. It helps improve the performance and security of your websites, applications, and APIs, ensuring they remain fast and secure globally.
+[Cloudflare](https://www.cloudflare.com/) is a leading web infrastructure and website security company, offering services such as content delivery network (CDN), DDoS mitigation, internet security, and distributed domain name server (DNS) services. It helps improve the performance and security of your websites, applications, and APIs, ensuring they remain fast and secure globally.
 
 ### Incident alerts from Cloudflare
 
@@ -34,7 +34,7 @@ Auto-resolution is supported for this integration. Spike will also automatically
 {% endcontent-ref %}
 
 {% hint style="info" %}
-This feature is only available if your Cloudflare account has at least one zone on a Professional or higher plan. For more information, visit [Cloudflare](https://developers.cloudflare.com/fundamentals/notifications/create-notifications/configure-webhooks/)
+This feature is only available if your Cloudflare account has at least one zone on a Professional or higher plan. For more information, visit [Cloudflare](https://developers.cloudflare.com/notifications/get-started/configure-webhooks/)
 {% endhint %}
 
 **Step 2:**

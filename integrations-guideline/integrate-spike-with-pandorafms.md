@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with Pandora FMS
 
-[Pandora FMS](https://pandorafms.com) is a monitoring platform for servers, networks, applications and cloud services. Agents report modules (checks such as CPU Load or Disk Free), and an alert fires when a module crosses a threshold.
+[Pandora FMS](https://pandorafms.com/en/) is a monitoring platform for servers, networks, applications and cloud services. Agents report modules (checks such as CPU Load or Disk Free), and an alert fires when a module crosses a threshold.
 
 Point a Pandora FMS alert action at a Spike integration URL and a critical or warning module pages your on-call rotation. Repeat firings of the same alert land on the incident already open, and the incident resolves when Pandora FMS reports the alert recovered.
 

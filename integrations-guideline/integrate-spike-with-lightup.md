@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with Lightup
 
-[Lightup](https://lightup.ai) monitors data quality. When a monitor detects a variation that is out of bounds, Lightup logs an incident and sends alerts to the alerting channels registered for that monitor. Lightup has no webhook channel; its alerting channels are Email List, Jira, Microsoft Teams, Opsgenie, PagerDuty, ServiceNow and Slack ([Lightup: Integrations overview](https://docs.lightup.ai/docs/integrations-overview)). Spike connects through an **Email List**: you add the Spike integration's email address to the list, and every email Lightup sends to it opens or joins an incident in Spike.
+[Lightup](https://www.lightup.ai/) monitors data quality. When a monitor detects a variation that is out of bounds, Lightup logs an incident and sends alerts to the alerting channels registered for that monitor. Lightup has no webhook channel; its alerting channels are Email List, Jira, Microsoft Teams, Opsgenie, PagerDuty, ServiceNow and Slack (Lightup: Integrations overview). Spike connects through an **Email List**: you add the Spike integration's email address to the list, and every email Lightup sends to it opens or joins an incident in Spike.
 
 {% hint style="info" %}
 Lightup does not publish the format of its notification emails: their subject, their body, or how an alert for a resolved incident differs from a new one. Spike therefore reads only the email's subject, and does not auto-resolve Lightup incidents. Resolve them in Spike when the Lightup incident is over.
@@ -13,7 +13,7 @@ Lightup does not publish the format of its notification emails: their subject, t
 
 ## Prerequisites
 
-* A Lightup workspace where you can add integrations. Lightup's [Integrations overview](https://docs.lightup.ai/docs/integrations-overview) says you can add one in any workspace where you have at least the Workspace Editor role.
+* A Lightup workspace where you can add integrations. Lightup's Integrations overview says you can add one in any workspace where you have at least the Workspace Editor role.
 * Permission to create integrations in Spike.
 
 ## Step 1: Create the integration in Spike
@@ -29,7 +29,7 @@ Lightup does not publish the format of its notification emails: their subject, t
 
 ## Step 2: Create an Email List alerting channel in Lightup
 
-These steps are from Lightup's [Email List](https://docs.lightup.ai/docs/email-list) page.
+These steps are from Lightup's Email List page.
 
 1. Select the workspace where you want to add the integration, and then select **Integrations** on the left panel.
 2. Select **Create Integration +**.
@@ -38,15 +38,15 @@ These steps are from Lightup's [Email List](https://docs.lightup.ai/docs/email-l
 5. Enter the Spike email address from Step 1, then select **+** in the same row to add it to the list.
 6. Select **Add**.
 
-Lightup can send a channel's alerts immediately, or as an hourly, daily or weekly digest that summarises how many incidents started, ended or are ongoing ([Lightup: Manage incidents](https://docs.lightup.ai/docs/manage-incidents#recurring-incident-alerts)). If the dialog offers a choice, send alerts immediately: a digest is one email about many incidents, so Spike would open one incident for all of them, once per period.
+Lightup can send a channel's alerts immediately, or as an hourly, daily or weekly digest that summarises how many incidents started, ended or are ongoing (Lightup: Manage incidents). If the dialog offers a choice, send alerts immediately: a digest is one email about many incidents, so Spike would open one incident for all of them, once per period.
 
 Lightup channels can also send alerts for resolved incidents (the Slack and Microsoft Teams dialogs have a toggle for it, and the API's email channel setting is `muteResolvedAlerts`). Spike cannot tell such an email from a new alert, so each one opens or joins an incident like any other email. If you do not want that, turn alerts for resolved incidents off for this list.
 
 ## Step 3: Send monitor incidents to the list
 
-Attach the Email List to every monitor that should page through Spike. When you create or edit a monitor, choose the alerting channel in the **Manage alerts** setting ([Lightup: Create a monitor manually](https://docs.lightup.ai/docs/create-a-monitor-manually)). A monitor with **Mute notifications** on, or inside its muting schedule, sends no alerts.
+Attach the Email List to every monitor that should page through Spike. When you create or edit a monitor, choose the alerting channel in the **Manage alerts** setting (Lightup: Create a monitor manually). A monitor with **Mute notifications** on, or inside its muting schedule, sends no alerts.
 
-To also page on Lightup's system events, such as a datasource that is not reachable, open **System Events** from the workspace menu, go to the **Configuration** tab, and add the Email List under **Alert Channels** for the event levels you want ([Lightup: Work with system events](https://docs.lightup.ai/docs/system-events)).
+To also page on Lightup's system events, such as a datasource that is not reachable, open **System Events** from the workspace menu, go to the **Configuration** tab, and add the Email List under **Alert Channels** for the event levels you want (Lightup: Work with system events).
 
 ## How Spike handles each email
 
