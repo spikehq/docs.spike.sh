@@ -7,7 +7,7 @@ description: >-
 <figure><img src="../.gitbook/assets/integrations/mongodb-atlas/mongodb-atlas.png" alt="MongoDB Atlas Cover"><figcaption></figcaption></figure>
 
 ## Overview
-[MongoDB Atlas](https://mongodb.com/atlas) is a fully managed cloud database service that simplifies deployment, management, and scaling of MongoDB clusters. It continuously monitors database performance, cluster health, and operational metrics, helping you maintain reliability and efficiency across your systems.
+[MongoDB Atlas](https://www.mongodb.com/products/platform/atlas-database) is a fully managed cloud database service that simplifies deployment, management, and scaling of MongoDB clusters. It continuously monitors database performance, cluster health, and operational metrics, helping you maintain reliability and efficiency across your systems.
 
 With Spike’s integration, you can receive real-time alerts for various incidents detected by MongoDB Atlas, including:
 

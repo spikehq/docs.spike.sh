@@ -16,7 +16,7 @@ Make sure to add the Nixstats Integration and copy the webhook.
 
 #### Step 1
 
-Create a notification channel on [server density](https://www.serverdensity.com/). Choose the webhook type and paste the webhook URL.
+Create a notification channel on server density. Choose the webhook type and paste the webhook URL.
 
 ![Create a notification channel](<../.gitbook/assets/Group 6 (2).png>)
 

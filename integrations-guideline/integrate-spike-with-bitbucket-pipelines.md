@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with Bitbucket Pipelines
 
-[Bitbucket Pipelines](https://bitbucket.org/product/features/pipelines) reports the outcome of every run back to the commit it built, and Bitbucket sends that outcome out as a webhook. Spike listens to those build status events, so a failed pipeline opens an incident that escalates through your on-call policy, and the next successful run of the same pipeline on the same branch closes it.
+[Bitbucket Pipelines](https://www.atlassian.com/software/bitbucket/features/pipelines) reports the outcome of every run back to the commit it built, and Bitbucket sends that outcome out as a webhook. Spike listens to those build status events, so a failed pipeline opens an incident that escalates through your on-call policy, and the next successful run of the same pipeline on the same branch closes it.
 
 You can wire this up for a single repository, or once for a whole workspace so every repository in it reports to the same Spike service.
 

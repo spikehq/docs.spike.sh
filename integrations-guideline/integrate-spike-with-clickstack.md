@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with ClickStack
 
-[ClickStack](https://clickhouse.com/docs/use-cases/observability/clickstack) is ClickHouse's open-source observability stack, and its UI is HyperDX. Alerts on a saved search or a dashboard chart can post to a **Generic** webhook. Point that webhook at Spike and a firing alert becomes an incident that escalates through your policy, and the recovery notification resolves it.
+[ClickStack](https://clickhouse.com/docs/clickstack/overview) is ClickHouse's open-source observability stack, and its UI is HyperDX. Alerts on a saved search or a dashboard chart can post to a **Generic** webhook. Point that webhook at Spike and a firing alert becomes an incident that escalates through your policy, and the recovery notification resolves it.
 
 ## What Spike does with each notification
 

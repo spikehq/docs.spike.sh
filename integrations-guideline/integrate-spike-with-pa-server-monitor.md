@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with PA Server Monitor
 
-[PA Server Monitor](https://www.poweradmin.com/server-monitor/) (by Power Admin) watches Windows and Linux servers with monitors for disk space, CPU, services, event logs, ping and more. When a monitor finds a problem it runs the actions you attached to it. One **Call URL** action posts that alert to Spike, and the same action in the monitor's error resolved actions tells Spike when the monitor is back to normal.
+[PA Server Monitor](https://www.poweradmin.com/products/server-monitoring/) (by Power Admin) watches Windows and Linux servers with monitors for disk space, CPU, services, event logs, ping and more. When a monitor finds a problem it runs the actions you attached to it. One **Call URL** action posts that alert to Spike, and the same action in the monitor's error resolved actions tells Spike when the monitor is back to normal.
 
 Spike opens one incident per monitor on one computer. A repeat from the same monitor lands on the incident already open instead of paging again, and the incident resolves itself when PA Server Monitor reports the monitor as OK.
 

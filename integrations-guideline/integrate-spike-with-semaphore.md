@@ -7,7 +7,7 @@ description: >-
 <figure><img src="../.gitbook/assets/Semaphore integration.png" alt=""><figcaption></figcaption></figure>
 
 ## Overview
-[Semaphore CI](https://semaphoreci.com) is a powerful continuous integration and delivery (CI/CD) platform designed to help teams automate their development workflows. Semaphore CI allows you to run tests, deploy applications, and build projects with ease, providing fast feedback and reliable results. With its robust pipeline management and customizable notifications, Semaphore CI helps ensure that your code remains stable and your deployments are successful.
+[Semaphore CI](https://semaphore.io/) is a powerful continuous integration and delivery (CI/CD) platform designed to help teams automate their development workflows. Semaphore CI allows you to run tests, deploy applications, and build projects with ease, providing fast feedback and reliable results. With its robust pipeline management and customizable notifications, Semaphore CI helps ensure that your code remains stable and your deployments are successful.
 
 ## Incident Alerts from Semaphore CI
 

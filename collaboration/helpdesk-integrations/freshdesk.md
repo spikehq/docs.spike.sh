@@ -25,7 +25,7 @@ The second is the Spike app from the Freshdesk Marketplace. This allows Freshdes
 
 ### Freshdesk Marketplace app
 
-1. Install the Spike app from [Freshdesk Marketplace](https://www.freshworks.com/apps/spike)
+1. Install the Spike app from [Freshdesk Marketplace](https://www.freshworks.com/apps/spike/)
 2. Generate and copy a new API token from the [Spike dashboard](https://app.spike.sh/api)
 3. Follow the instructions on Freshdesk to connect Spike
 

@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with ITRS Geneos
 
-[ITRS Geneos](https://www.itrsgroup.com/products/geneos) monitors servers, applications and middleware through Netprobes and a Gateway. When a dataview cell or headline crosses a threshold, the Gateway's **Alerting** subsystem runs an **effect**. Geneos has no built-in webhook, so you add a **Script** effect that posts the alert to Spike as JSON.
+[ITRS Geneos](https://www.itrsgroup.com/platform/geneos) monitors servers, applications and middleware through Netprobes and a Gateway. When a dataview cell or headline crosses a threshold, the Gateway's **Alerting** subsystem runs an **effect**. Geneos has no built-in webhook, so you add a **Script** effect that posts the alert to Spike as JSON.
 
 Once it is set up, an alert pages your on-call rotation when it fires, repeats and escalations land on the same incident, and the incident resolves itself when Geneos sends the clear.
 

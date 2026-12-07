@@ -19,7 +19,7 @@ Blackfire's email format is not published. This guide assumes a subject like `[B
 
 ## Step 2: Send the alert rule's notifications to Spike
 
-1. Sign in to [Blackfire](https://blackfire.io) and open the **Alerting** dashboard of the environment you want to monitor.
+1. Sign in to [Blackfire](https://www.blackfire.io) and open the **Alerting** dashboard of the environment you want to monitor.
 2. Click **Add Alert** to create an alert rule, or edit an existing one, and set its metric, threshold and context.
 3. In the notification step, open the channel selection menu and create a new notification channel of type **Email** directly from it, with the Spike address from Step 1 as the recipient.
 4. Select that channel for the alert rule and save it. Repeat for every alert rule that should page through Spike.

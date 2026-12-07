@@ -10,10 +10,10 @@ Spike supports SAML SSO for the incident management dashboard and the status pag
 
 Guides for common identity providers:
 
-1. [Set up SAML on Microsoft Azure AD](https://docs.microsoft.com/en-us/power-apps/maker/portals/configure/configure-saml2-settings-azure-ad)
-2. [Set up SAML on Google Workspace](https://support.google.com/a/answer/6087519?hl=en)
+1. [Set up SAML on Microsoft Azure AD](https://learn.microsoft.com/en-us/power-pages/security/authentication/saml2-settings-azure-ad)
+2. [Set up SAML on Google Workspace](https://knowledge.workspace.google.com/admin/apps/set-up-your-own-custom-saml-app?hl=en)
 3. [Set up SAML on OneLogin](https://www.onelogin.com/blog/saml-configuration/)
-4. [Set up SAML on Centrify](https://docs.centrify.com/Content/Applications/AppsCustom/AddConfigSAML.htm)
+4. [Set up SAML on Centrify](https://docs.delinea.com/online-help/cloud-suite/applications/add-custom-apps/custom-saml-app/add-custom-saml.htm)
 
 ## Step 1: Configure SAML in your IdP
 

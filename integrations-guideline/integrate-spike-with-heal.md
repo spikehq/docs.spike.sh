@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with HEAL
 
-[HEAL](https://www.healsoftware.ai) is an AIOps platform that watches your applications and their services, and raises a **signal** when something goes wrong: an Early Warning when a problem is building, a Problem when users are affected, and an Info when it has something worth knowing. HEAL tells people about each signal by email, once when it opens and again when it closes.
+[HEAL](https://healsoftware.ai/) is an AIOps platform that watches your applications and their services, and raises a **signal** when something goes wrong: an Early Warning when a problem is building, a Problem when users are affected, and an Info when it has something worth knowing. HEAL tells people about each signal by email, once when it opens and again when it closes.
 
 HEAL notifies by email, so the Spike HEAL integration has an email address instead of a webhook URL. Add that address as a recipient of your HEAL notifications and a HEAL signal pages your on-call rotation when it opens, every later email about the same signal lands on the incident already open, and the incident resolves itself when HEAL sends the closed email.
 

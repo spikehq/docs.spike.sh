@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with Keysight Hawkeye
 
-[Keysight Hawkeye](https://www.keysight.com) is an active network monitoring platform. Hawkeye agents run tests between endpoints, such as VoIP quality, packet loss or web page load, and raise an alarm when a result crosses a threshold.
+[Keysight Hawkeye](https://www.keysight.com/us/en/home.html) is an active network monitoring platform. Hawkeye agents run tests between endpoints, such as VoIP quality, packet loss or web page load, and raise an alarm when a result crosses a threshold.
 
 Hawkeye sends its alarms by email through the SMTP server configured in its preferences. Spike gives every email integration its own address, so you point Hawkeye's alarm emails at that address and a failed test becomes an incident. There is no inbox: Spike reads the mail and discards it.
 

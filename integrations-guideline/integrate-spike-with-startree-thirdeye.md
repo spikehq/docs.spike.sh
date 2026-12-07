@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with StarTree ThirdEye
 
-[StarTree ThirdEye](https://startree.ai/products/startree-thirdeye) is anomaly detection and root-cause analysis on top of Apache Pinot. You write an **alert** — a detection function over one metric — group your alerts into a **subscription group**, and give the group a notification spec. The group's cron then runs on its own schedule and reports what the alerts found.
+[StarTree ThirdEye](https://startree.ai/products/startree-thirdeye/) is anomaly detection and root-cause analysis on top of Apache Pinot. You write an **alert** — a detection function over one metric — group your alerts into a **subscription group**, and give the group a notification spec. The group's cron then runs on its own schedule and reports what the alerts found.
 
 One of those notification specs is a **webhook**. Point it at a Spike integration URL and an anomaly pages your on-call rotation on the first cron run after ThirdEye raises it, and the incident resolves itself on the run where ThirdEye reports the anomaly finished.
 

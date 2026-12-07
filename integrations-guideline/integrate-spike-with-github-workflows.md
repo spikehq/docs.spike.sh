@@ -7,7 +7,7 @@ description: >-
 <figure><img src="../.gitbook/assets/Github workflows integration.png" alt=""><figcaption></figcaption></figure>
 
 ## Overview
-[GitHub Workflows](https://docs.github.com/en/actions/writing-workflows) allows you to create custom workflows that automate your software development processes. Whether it's building, testing, or deploying your code, GitHub Workflows streamlines your CI/CD pipeline and ensures your projects stay on track.
+[GitHub Workflows](https://docs.github.com/en/actions/how-tos/write-workflows) allows you to create custom workflows that automate your software development processes. Whether it's building, testing, or deploying your code, GitHub Workflows streamlines your CI/CD pipeline and ensures your projects stay on track.
 
 ##
 

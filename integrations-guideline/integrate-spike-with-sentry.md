@@ -81,7 +81,7 @@ To set up, you will need a Sentry integration on Spike no matter which way you c
     * In the Actions section, select Send a notification via an integration and choose the Spike webhook integration.
 {% endtab %}
 {% tab title="Set up with images" %}
-**Step 1:** On [Sentry](https://sentry.io), go to settings > Integrations and **select Webhook**
+**Step 1:** On [Sentry](https://sentry.io/welcome/), go to settings > Integrations and **select Webhook**
 
 ![Webhooks on Sentry](../.gitbook/assets/integrations/sentry/sentry-webhook.png)
 

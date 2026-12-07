@@ -6,7 +6,7 @@ description: "Get real-time Phone, SMS, and Slack alerts for server, application
 
 ## Service and integration
 
-When the bits hit the fan, developers need clear and focused insights. [AppSignal](https://appsignal.com) combines 5 powerful monitoring features into one powerful APM. 
+When the bits hit the fan, developers need clear and focused insights. [AppSignal](https://www.appsignal.com/) combines 5 powerful monitoring features into one powerful APM. 
 
 {% content-ref url="create-integration-and-service-on-dashboard.md" %}
 [create-integration-and-service-on-dashboard.md](create-integration-and-service-on-dashboard.md)
