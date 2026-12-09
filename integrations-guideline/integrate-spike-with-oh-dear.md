@@ -37,7 +37,7 @@ Choose the events that should reach Spike. They apply to all your monitors. To g
 Open the dropdown next to the configuration and choose **Send test notification**. Then choose **Show webhook log** in the same dropdown to see Spike's response. A `200` means Spike accepted the call. A `404` means Spike doesn't know the URL, for example because the integration was deleted. Copy a fresh URL from Spike and update the configuration.
 
 {% hint style="success" %}
-This integration auto resolves incidents for Monitor down, Mixed content and Broken links only.
+This integration auto resolves incidents for all 15 Oh Dear check types that send a recovery: HTTP, ping, and TCP uptime, certificates, broken links, mixed content, DNS, DNS blocklists, domain expiry, ports, sitemaps, Lighthouse, performance, application health, and AI checks.
 {% endhint %}
 
 Some events never have a recovery, like certificate changed or DNS record changed. They create an incident that stays open until you resolve it. If you don't want those to alert anyone, leave them unchecked in Oh Dear.
