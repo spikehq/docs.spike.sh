@@ -27,6 +27,7 @@
 * [Email alerts](alerts/email.md)
 * [Slack app](alerts/slack.md)
 * [Microsoft Teams](alerts/microsoft-teams.md)
+* [Google Chat](alerts/google-chat.md)
 * [WhatsApp](alerts/whatsapp.md)
 * [Telegram](alerts/telegram.md)
 * [Discord](alerts/discord.md)
