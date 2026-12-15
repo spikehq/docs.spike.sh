@@ -1,5 +1,5 @@
 ---
-description: "Step-by-step guide to connect Oh Dear to Spike with Oh Dear's built-in Spike channel and receive Phone, SMS, and Slack alerts for uptime and monitor health issues."
+description: "Connect Oh Dear to Spike with its built-in Spike channel and get phone, SMS, and Slack alerts for uptime and monitor health issues."
 ---
 
 # Integrate Spike with Oh Dear
