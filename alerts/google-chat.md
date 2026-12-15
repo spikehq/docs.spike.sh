@@ -178,7 +178,7 @@ A schedule can have several people on call at once. `/oncall` lists all of them.
 
 <figure><img src="../.gitbook/assets/google-chat/google-chat-oncall-me.png" alt="Your shifts card in Google Chat, the answer to the /oncall me command"><figcaption><p><code>/oncall me</code> shows the shifts you are on right now.</p></figcaption></figure>
 
-<!-- SCREENSHOT: oncall-now — the "On call now" card from /oncall, with one schedule that has two people on call with position labels -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-oncall-now.png" alt="On call now card in Google Chat, listing who is on call on each schedule and until when"><figcaption><p>/oncall now shows who is on call on each schedule.</p></figcaption></figure>
 
 ### Declare an incident
 
