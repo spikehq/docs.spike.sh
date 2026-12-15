@@ -191,7 +191,7 @@ Run `/create-incident` and fill in the dialog:
 
 Click **Declare**. Spike confirms with "Declared incident" and the incident ID.
 
-<!-- SCREENSHOT: create-incident — the "Declare an incident" dialog with Title, Details, Integration and "Page people (optional)" filled in, and the Declare button -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-create-incident.png" alt="Declare an incident dialog in Google Chat, with Title, Details, Integration and Page people"><figcaption><p>Declare an incident from Google Chat.</p></figcaption></figure>
 
 ---
 
