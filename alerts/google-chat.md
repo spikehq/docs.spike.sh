@@ -211,7 +211,7 @@ You can ask Spike in your own words. Send a message in your direct message with 
 | See who is on call | `who is on call?` |
 | See your own shifts | `when am I on call?` |
 
-<!-- SCREENSHOT: ask-spike — a direct message with Spike: the question "show my open incidents" and Spike's plain-text answer with linked incident IDs -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-ask-spike.png" alt="Spike answering a mention in a Google Chat space with a list of open incidents, each ID linked"><figcaption><p>Mention Spike in a space and ask in plain words.</p></figcaption></figure>
 
 ### Boundaries
 
