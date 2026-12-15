@@ -86,6 +86,9 @@ sudo chown icinga:icinga /etc/icinga2/scripts/spike-notify.sh
 #   spike-notify.sh --type PROBLEM --kind service --host-name db-01 ...
 #   spike-notify.sh --test --webhook-url https://hooks.spike.sh/<token>/push-events
 #
+# Custom variables are sent to Spike under custom_variables. Each one comes from
+# an environment variable SPIKE_VAR_<name> or a --var-<name> <value> flag.
+#
 # Set SPIKE_DEBUG=1 to print the payload to stderr before it is sent.
 
 spike_source=${SPIKE_SOURCE:-icinga2}
@@ -121,6 +124,9 @@ monitor_url=${MONITORURL:-}
 webhook_url=${SPIKE_WEBHOOK_URL:-}
 test_mode=""
 payload=""
+custom_variable_names=()
+custom_variable_values=()
+custom_variable_name='^[A-Za-z0-9_]+$'
 
 usage() {
     cat >&2 <<'USAGE'
@@ -138,8 +144,44 @@ Every value can come from the environment or from a flag. Flags win.
   --attempt         --max-attempts       --notification-number
   --timestamp       --monitor-url
   --webhook-url     the Spike webhook URL (or set SPIKE_WEBHOOK_URL)
+  --var-NAME        a custom variable (or set SPIKE_VAR_NAME). Names use
+                    letters, digits and _
   --test            send a synthetic PROBLEM followed by a RECOVERY
 USAGE
+}
+
+# A later value for the same name replaces the earlier one, so a flag wins over
+# the environment. A bad name is skipped with a warning rather than failing the
+# notification, because the page matters more than one extra field.
+remember_custom_variable() {
+    local name=$1
+    local value=$2
+    local index
+
+    if [[ ! $name =~ $custom_variable_name ]]; then
+        echo "spike-notify.sh: skipped custom variable \"$name\", use only letters, digits and _" >&2
+        return
+    fi
+
+    for index in "${!custom_variable_names[@]}"; do
+        if [ "${custom_variable_names[$index]}" = "$name" ]; then
+            custom_variable_values[$index]=$value
+            return
+        fi
+    done
+
+    custom_variable_names+=("$name")
+    custom_variable_values+=("$value")
+}
+
+read_custom_variables_from_environment() {
+    local variable
+
+    for variable in $(compgen -e); do
+        case "$variable" in
+            SPIKE_VAR_*) remember_custom_variable "${variable#SPIKE_VAR_}" "${!variable}" ;;
+        esac
+    done
 }
 
 json_escape() {
@@ -161,6 +203,21 @@ add_field() {
     payload="${payload}${separator}\"$1\":\"$(json_escape "$2")\""
 }
 
+add_custom_variables() {
+    local fields=""
+    local separator
+    local index
+
+    [ "${#custom_variable_names[@]}" -eq 0 ] && return
+
+    for index in "${!custom_variable_names[@]}"; do
+        separator=","
+        [ -z "$fields" ] && separator=""
+        fields="${fields}${separator}\"${custom_variable_names[$index]}\":\"$(json_escape "${custom_variable_values[$index]}")\""
+    done
+    payload="${payload},\"custom_variables\":{${fields}}"
+}
+
 build_payload() {
     payload=""
     add_field type "$notification_type"
@@ -173,6 +230,9 @@ build_payload() {
     add_field host_state_type "$host_state_type"
     add_field host_output "$host_output"
     add_field host_groups "$host_groups"
+    # Before severity on purpose: Spike reads a "severity" key anywhere in the
+    # payload and the last one wins, so the check's state must come after.
+    add_custom_variables
     if [ "$kind" = "service" ]; then
         add_field service_name "$service_name"
         add_field service_display_name "$service_display_name"
@@ -248,6 +308,8 @@ run_test() {
     echo "spike-notify.sh: test RECOVERY sent, the incident should now be resolved"
 }
 
+read_custom_variables_from_environment
+
 while [ $# -gt 0 ]; do
     option=$1
     case "$option" in
@@ -286,6 +348,7 @@ while [ $# -gt 0 ]; do
         --timestamp) timestamp=$value ;;
         --monitor-url) monitor_url=$value ;;
         --webhook-url) webhook_url=$value ;;
+        --var-*) remember_custom_variable "${option#--var-}" "$value" ;;
         *) echo "spike-notify.sh: unknown argument $option" >&2; usage; exit 2 ;;
     esac
     shift 2
@@ -428,6 +491,52 @@ sudo -u icinga /etc/icinga2/scripts/spike-notify.sh --test \
 
 A resolved **Spike test** incident on your service means Icinga can reach Spike and the integration is wired to the right escalation policy.
 
+## Send your custom variables to Spike
+
+Custom variables such as a server's rack location or the customer it belongs to (`vars.location`, `vars.customer`) can travel with every notification. Spike shows them on the incident page, and the [Title Remapper](../alerts/title-remapper.md) and [alert rules](../alerts/alert-rules.md) can use them.
+
+Add one `SPIKE_VAR_<name>` entry per variable to the `env` block of both notification commands:
+
+```icinga2
+  env = {
+    // ... the entries from Step 3 ...
+    SPIKE_VAR_location = "$host.vars.location$"
+    SPIKE_VAR_customer = "$host.vars.customer$"
+  }
+```
+
+The part after `SPIKE_VAR_` is the name Spike shows. It can contain letters, digits and `_`. A service notification command can also pass `$service.vars.<name>$`.
+
+The variables arrive in the payload under `custom_variables`:
+
+```json
+"custom_variables": {
+  "location": "DC2 R14 U22",
+  "customer": "Acme"
+}
+```
+
+To put them in the incident title, create a [Title Remapper](../alerts/title-remapper.md) for the Icinga 2 integration. This template covers host and service notifications:
+
+```handlebars
+[{{custom_variables.location}}] {{custom_variables.customer}}: {{#if service_name}}{{service_name}} on {{host_name}} is {{service_state}}{{else}}Host {{host_name}} is {{host_state}}{{/if}}
+```
+
+That turns `SMTP on mail-01 is CRITICAL` into `[DC2 R14 U22] Acme: SMTP on mail-01 is CRITICAL`. A remapped title does not change how notifications are grouped, which is still one incident per host and service.
+
+To route or filter on a variable, use the **Incident details** condition of an [alert rule](../alerts/alert-rules.md) with the key `custom_variables.customer`.
+
+To see what Spike receives, pass variables to `--test`:
+
+```bash
+sudo -u icinga /etc/icinga2/scripts/spike-notify.sh --test --var-location DC2 --var-customer Acme \
+  --webhook-url "https://hooks.spike.sh/<your-token>/push-events"
+```
+
+{% hint style="info" %}
+A host or service that does not define a variable sends it empty. A variable named `priority` with a value such as `P1` sets the incident's priority, because Spike reads `priority` anywhere in a payload. Severity always comes from the Icinga state, even if you send a variable named `severity`.
+{% endhint %}
+
 ## Icinga Director
 
 Director cannot set `env` on a command, so define the same two commands with arguments instead. The script accepts every value as a `--flag`, and flags always win over the environment.
@@ -463,6 +572,15 @@ object NotificationCommand "spike-service-notification" {
 
 The host command is the same with `"--kind" = "host"`, the `--host-*` flags, `"--host-state-type" = "$host.state_type$"`, `"--host-output" = "$host.output$"` and `"--host-groups" = "$host.groups$"`, and no `--service-*` flags.
 
+To send [custom variables](#send-your-custom-variables-to-spike), add one argument row per variable, named `--var-<name>`, to both commands:
+
+```icinga2
+    "--var-location" = "$host.vars.location$"
+    "--var-customer" = "$host.vars.customer$"
+```
+
+When a host does not define the variable, Icinga leaves that argument out and Spike does not receive the variable. Leave **Required** unticked on these rows, or Icinga refuses to send the notification at all for such a host.
+
 Then create the user and the notifications in Director as usual: a **User** named `spike` carrying the custom variable `spike_webhook_url`, and two **Notifications** using the commands above with the types and states from Step 3.
 
 ## Things worth knowing
@@ -475,7 +593,7 @@ Then create the user and the notifications in Director as usual: a **User** name
 
 ## Payload reference
 
-The script posts a flat JSON object. Every value is a string.
+The script posts a JSON object. Every value is a string. `custom_variables` is there only when the command passes [custom variables](#send-your-custom-variables-to-spike).
 
 ```json
 {
@@ -489,6 +607,10 @@ The script posts a flat JSON object. Every value is a string.
   "host_state_type": "",
   "host_output": "",
   "host_groups": "",
+  "custom_variables": {
+    "location": "DC2 R14 U22",
+    "customer": "Acme"
+  },
   "service_name": "Disk /",
   "service_display_name": "Disk /",
   "service_state": "CRITICAL",
@@ -551,5 +673,16 @@ Check `/var/log/icinga2/icinga2.log` for the script's stderr, and confirm the fi
 <summary>Host notifications arrive with the wrong host name</summary>
 
 `HOSTNAME` is set by bash itself, so the `env` block has to set it explicitly, as in Step 3. If you wrote your own command definition and left `HOSTNAME` out, every notification will carry the Icinga master's hostname instead of the monitored host's.
+
+</details>
+
+<details>
+
+<summary>A custom variable is missing or empty in Spike</summary>
+
+Run the command by hand with `SPIKE_DEBUG=1` and look at `custom_variables` in the printed payload.
+
+* **The variable is not in the payload at all.** The `SPIKE_VAR_<name>` entry or `--var-<name>` argument is missing from the command, or the host does not define the variable and the command uses Director arguments. A name with characters other than letters, digits and `_` is skipped, and the script says so on stderr.
+* **The variable is there but empty.** The host or service does not define it, or the macro is misspelled. Host variables are `$host.vars.<name>$` and service variables `$service.vars.<name>$`.
 
 </details>

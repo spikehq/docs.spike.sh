@@ -76,11 +76,13 @@ sudo chown nagios:nagios /usr/local/nagios/libexec/spike-notify.sh
 # Requires only bash and curl.
 #
 # Usage:
-#   spike-notify.sh host    <16 macros> <webhook-url>
-#   spike-notify.sh service <20 macros> <webhook-url>
-#   spike-notify.sh --test  <webhook-url>
+#   spike-notify.sh host    <16 macros> <webhook-url> [name=value ...]
+#   spike-notify.sh service <20 macros> <webhook-url> [name=value ...]
+#   spike-notify.sh --test  <webhook-url> [name=value ...]
 #
 # The macro order is fixed and must match the command definitions in spike.cfg.
+# Every name=value pair after the webhook URL is a custom variable, sent to
+# Spike under custom_variables, for example "location=$_HOSTLOCATION$".
 # Set SPIKE_DEBUG=1 to print the payload, SPIKE_SOURCE to naemon, shinken or
 # icinga1 to record which tool sent the notification.
 
@@ -115,6 +117,13 @@ timestamp=""
 monitor_url=${SPIKE_MONITOR_URL:-}
 webhook_url=""
 payload=""
+custom_variable_names=()
+custom_variable_values=()
+
+# Nagios leaves a custom variable macro as literal text when the host or
+# service does not define that variable, so "$_HOSTLOCATION$" means "not set".
+unexpanded_macro='^\$_[A-Za-z0-9_]+\$$'
+custom_variable_name='^[A-Za-z0-9_]+$'
 
 usage() {
     cat >&2 <<'USAGE'
@@ -122,16 +131,58 @@ Usage:
   spike-notify.sh host    TYPE HOSTNAME HOSTDISPLAYNAME HOSTADDRESS HOSTSTATE \
                           HOSTSTATETYPE HOSTOUTPUT HOSTGROUPNAMES HOSTPROBLEMID \
                           LASTHOSTPROBLEMID NOTIFICATIONNUMBER ATTEMPT MAXATTEMPTS \
-                          AUTHOR COMMENT TIMET WEBHOOK_URL
+                          AUTHOR COMMENT TIMET WEBHOOK_URL [name=value ...]
 
   spike-notify.sh service TYPE HOSTNAME HOSTDISPLAYNAME HOSTADDRESS HOSTSTATE \
                           SERVICEDESC SERVICEDISPLAYNAME SERVICESTATE SERVICESTATETYPE \
                           SERVICEOUTPUT LONGSERVICEOUTPUT SERVICEGROUPNAMES \
                           SERVICEPROBLEMID LASTSERVICEPROBLEMID NOTIFICATIONNUMBER \
-                          ATTEMPT MAXATTEMPTS AUTHOR COMMENT TIMET WEBHOOK_URL
+                          ATTEMPT MAXATTEMPTS AUTHOR COMMENT TIMET WEBHOOK_URL \
+                          [name=value ...]
 
-  spike-notify.sh --test  WEBHOOK_URL
+  spike-notify.sh --test  WEBHOOK_URL [name=value ...]
+
+Each name=value pair is a custom variable. Names use letters, digits and _.
 USAGE
+}
+
+# A later value for the same name replaces the earlier one. A bad name is
+# skipped with a warning rather than failing the notification, because the
+# page matters more than one extra field.
+remember_custom_variable() {
+    local name=$1
+    local value=$2
+    local index
+
+    if [[ ! $name =~ $custom_variable_name ]]; then
+        echo "spike-notify.sh: skipped custom variable \"$name\", use only letters, digits and _" >&2
+        return
+    fi
+
+    for index in "${!custom_variable_names[@]}"; do
+        if [ "${custom_variable_names[$index]}" = "$name" ]; then
+            custom_variable_values[$index]=$value
+            return
+        fi
+    done
+
+    custom_variable_names+=("$name")
+    custom_variable_values+=("$value")
+}
+
+read_custom_variables() {
+    local pair
+    local value
+
+    for pair in "$@"; do
+        if [[ $pair != *=* ]]; then
+            echo "spike-notify.sh: skipped \"$pair\", custom variables are written name=value" >&2
+            continue
+        fi
+        value=${pair#*=}
+        [[ $value =~ $unexpanded_macro ]] && value=""
+        remember_custom_variable "${pair%%=*}" "$value"
+    done
 }
 
 json_escape() {
@@ -153,6 +204,21 @@ add_field() {
     payload="${payload}${separator}\"$1\":\"$(json_escape "$2")\""
 }
 
+add_custom_variables() {
+    local fields=""
+    local separator
+    local index
+
+    [ "${#custom_variable_names[@]}" -eq 0 ] && return
+
+    for index in "${!custom_variable_names[@]}"; do
+        separator=","
+        [ -z "$fields" ] && separator=""
+        fields="${fields}${separator}\"${custom_variable_names[$index]}\":\"$(json_escape "${custom_variable_values[$index]}")\""
+    done
+    payload="${payload},\"custom_variables\":{${fields}}"
+}
+
 build_payload() {
     payload=""
     add_field type "$notification_type"
@@ -165,6 +231,9 @@ build_payload() {
     add_field host_state_type "$host_state_type"
     add_field host_output "$host_output"
     add_field host_groups "$host_groups"
+    # Before severity on purpose: Spike reads a "severity" key anywhere in the
+    # payload and the last one wins, so the check's state must come after.
+    add_custom_variables
     if [ "$kind" = "service" ]; then
         add_field service_name "$service_name"
         add_field service_display_name "$service_display_name"
@@ -262,6 +331,7 @@ case "${1:-}" in
         comment=${16}
         timestamp=${17}
         webhook_url=${18}
+        read_custom_variables "${@:19}"
         ;;
     service)
         kind="service"
@@ -286,12 +356,14 @@ case "${1:-}" in
         comment=${20}
         timestamp=${21}
         webhook_url=${22}
+        read_custom_variables "${@:23}"
         ;;
     --test|-t)
         if [ -z "${2:-}" ]; then
             usage
             exit 2
         fi
+        read_custom_variables "${@:3}"
         run_test "$2"
         exit $?
         ;;
@@ -402,6 +474,68 @@ sudo -u nagios /usr/local/nagios/libexec/spike-notify.sh --test \
 
 A resolved **Spike test** incident on your service means Nagios can reach Spike and the integration is wired to the right escalation policy.
 
+## Send your custom variables to Spike
+
+[Custom object variables](https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/customobjectvars.html), such as a server's rack location or the customer it belongs to, can travel with every notification. Spike shows them on the incident page, and the [Title Remapper](../alerts/title-remapper.md) and [alert rules](../alerts/alert-rules.md) can use them.
+
+Define the variables on your hosts or services as usual:
+
+```cfg
+define host {
+    host_name       mail-01
+    use             spike-host
+    address         10.0.0.9
+    _LOCATION       DC2 R14 U22
+    _CUSTOMER       Acme
+}
+```
+
+Then add one `name=value` argument per variable at the end of each command line, after the webhook URL:
+
+```cfg
+define command {
+    command_name    notify-host-by-spike
+    command_line    $USER1$/spike-notify.sh host "$NOTIFICATIONTYPE$" "$HOSTNAME$" "$HOSTDISPLAYNAME$" "$HOSTADDRESS$" "$HOSTSTATE$" "$HOSTSTATETYPE$" "$HOSTOUTPUT$" "$HOSTGROUPNAMES$" "$HOSTPROBLEMID$" "$LASTHOSTPROBLEMID$" "$HOSTNOTIFICATIONNUMBER$" "$HOSTATTEMPT$" "$MAXHOSTATTEMPTS$" "$NOTIFICATIONAUTHORNAME$" "$NOTIFICATIONCOMMENT$" "$TIMET$" "$_CONTACTSPIKE_WEBHOOK_URL$" "location=$_HOSTLOCATION$" "customer=$_HOSTCUSTOMER$"
+}
+
+define command {
+    command_name    notify-service-by-spike
+    command_line    $USER1$/spike-notify.sh service "$NOTIFICATIONTYPE$" "$HOSTNAME$" "$HOSTDISPLAYNAME$" "$HOSTADDRESS$" "$HOSTSTATE$" "$SERVICEDESC$" "$SERVICEDISPLAYNAME$" "$SERVICESTATE$" "$SERVICESTATETYPE$" "$SERVICEOUTPUT$" "$LONGSERVICEOUTPUT$" "$SERVICEGROUPNAMES$" "$SERVICEPROBLEMID$" "$LASTSERVICEPROBLEMID$" "$SERVICENOTIFICATIONNUMBER$" "$SERVICEATTEMPT$" "$MAXSERVICEATTEMPTS$" "$NOTIFICATIONAUTHORNAME$" "$NOTIFICATIONCOMMENT$" "$TIMET$" "$_CONTACTSPIKE_WEBHOOK_URL$" "location=$_HOSTLOCATION$" "customer=$_HOSTCUSTOMER$"
+}
+```
+
+A host variable `_LOCATION` is read as `$_HOSTLOCATION$` and a service variable `_OWNER` as `$_SERVICEOWNER$`. A host notification can only use host variables, and a service notification can use both. The name on the left of `=` is the name Spike shows. It can contain letters, digits and `_`.
+
+The variables arrive in the payload under `custom_variables`:
+
+```json
+"custom_variables": {
+  "location": "DC2 R14 U22",
+  "customer": "Acme"
+}
+```
+
+To put them in the incident title, create a [Title Remapper](../alerts/title-remapper.md) for the Nagios integration. This template covers host and service notifications:
+
+```handlebars
+[{{custom_variables.location}}] {{custom_variables.customer}}: {{#if service_name}}{{service_name}} on {{host_name}} is {{service_state}}{{else}}Host {{host_name}} is {{host_state}}{{/if}}
+```
+
+That turns `SMTP on mail-01 is CRITICAL` into `[DC2 R14 U22] Acme: SMTP on mail-01 is CRITICAL`. A remapped title does not change how notifications are grouped, which is still one incident per host and service.
+
+To route or filter on a variable, use the **Incident details** condition of an [alert rule](../alerts/alert-rules.md) with the key `custom_variables.customer`.
+
+You can check what Spike receives before changing your configuration. Variables given to `--test` are sent with the test incident:
+
+```bash
+sudo -u nagios /usr/local/nagios/libexec/spike-notify.sh --test \
+  "https://hooks.spike.sh/<your-token>/push-events" location=DC2 customer=Acme
+```
+
+{% hint style="info" %}
+A host or service that does not define a variable sends it empty, so define it on a template when every host should carry it. A variable named `priority` with a value such as `P1` sets the incident's priority, because Spike reads `priority` anywhere in a payload. Severity always comes from the Nagios state, even if you send a variable named `severity`.
+{% endhint %}
+
 ## Nagios XI
 
 Nagios XI runs Nagios Core underneath, so the script and the definitions above are the same. Add them through Core Config Manager instead of editing files:
@@ -412,6 +546,8 @@ Nagios XI runs Nagios Core underneath, so the script and the definitions above a
 4. On the contact's **Misc Settings** tab add a custom variable named `_SPIKE_WEBHOOK_URL` with your webhook URL as the value.
 5. Go to **Contact Groups → Add New**, create `spike-oncall` with `spike` as its only member, then add that contact group to the hosts and services, or to the templates they use.
 6. Click **Apply Configuration**.
+
+To send [custom variables](#send-your-custom-variables-to-spike), add them on the **Misc Settings** tab of a host or service (for example `_LOCATION`), and add the `name=value` arguments to the end of both command lines.
 
 ## Naemon, Shinken and Icinga 1
 
@@ -430,7 +566,7 @@ All three read Nagios object configuration, so use the **Nagios** tile in Spike 
 
 ## Payload reference
 
-The script posts a flat JSON object. Every value is a string.
+The script posts a JSON object. Every value is a string. `custom_variables` is there only when the command line passes [custom variables](#send-your-custom-variables-to-spike).
 
 ```json
 {
@@ -444,6 +580,10 @@ The script posts a flat JSON object. Every value is a string.
   "host_state_type": "HARD",
   "host_output": "",
   "host_groups": "linux-servers",
+  "custom_variables": {
+    "location": "DC2 R14 U22",
+    "customer": "Acme"
+  },
   "service_name": "Disk /",
   "service_display_name": "Disk /",
   "service_state": "CRITICAL",
@@ -508,5 +648,16 @@ The contact needs the recovery notification option, `r` in both `host_notificati
 <summary>A check opens a new incident on every notification</summary>
 
 Spike groups by host name and service name, so check that the command line passes `$HOSTNAME$` and `$SERVICEDESC$` in the positions shown in Step 3. If the arguments are in a different order the fields land in the wrong keys.
+
+</details>
+
+<details>
+
+<summary>A custom variable is missing or empty in Spike</summary>
+
+Run the command by hand with `SPIKE_DEBUG=1` and look at `custom_variables` in the printed payload.
+
+* **The variable is not in the payload at all.** The `name=value` argument is missing from the command line, or it comes before the webhook URL instead of after it. A name with characters other than letters, digits and `_` is skipped, and the script says so on stderr.
+* **The variable is there but empty.** The host or service does not define it, or the macro is misspelled. A host variable `_LOCATION` is `$_HOSTLOCATION$`, with the underscore and the `HOST` prefix, and a service notification needs `$_SERVICE...$` for service variables.
 
 </details>
