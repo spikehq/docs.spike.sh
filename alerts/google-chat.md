@@ -138,15 +138,9 @@ Spike can post a message when an on-call shift starts or ends. See also [Notific
 * **To a space, for one schedule.** Open the schedule's settings, go to **Google Chat**, and add spaces under **When a shift starts** and **When a shift ends**.
 * **To you, in your direct message with Spike.** Open your account settings, go to **On-call alerts**, and turn on **Google Chat**. For one schedule, open the schedule's settings and go to **My alerts**. This needs a linked account, and Spike must be in a direct message with you.
 
-Spike sends one message per space, with one line per schedule:
+Spike sends one message per space. It names who is on call now and whose shift has ended, and the schedule name links to the schedule. When the schedule names on-call positions, the position follows the name, like "**Charlie** (Primary)".
 
-> **Charlie** is now on-call for Day & Night Shift. **Kaushik**'s shift has ended.
-
-The schedule name links to the schedule. When the schedule names on-call positions, the position follows the name, like "**Charlie** (Primary)".
-
-In your direct message, the message reads "You are now on-call for Day & Night Shift." or "Your shift has ended for Day & Night Shift."
-
-<!-- SCREENSHOT: shift-message — a shift change message in a space, in plain text, like "Charlie is now on-call for Day & Night Shift. Kaushik's shift has ended." -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-shift-message.png" alt="Shift change message from Spike in a Google Chat space, naming whose shift ended and who is on call"><figcaption><p>A shift change message in a space.</p></figcaption></figure>
 
 {% hint style="info" %}
 Spike posts shift messages only to a space that is connected to your organization.
