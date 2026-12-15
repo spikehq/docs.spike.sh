@@ -5,7 +5,7 @@ description: >-
 
 # Google Chat
 
-<!-- SCREENSHOT: incident-card — a new incident card in a Google Chat space, with the title, "New Incident" and its ID, TRIGGERED, Integration, Priority, Severity, and the Acknowledge, Resolve, Add note and ⋯ buttons -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-incident-card.png" alt="Incident card from Spike in a Google Chat space, with the Acknowledge, Resolve and Add note buttons"><figcaption><p>An incident card in a Google Chat space.</p></figcaption></figure>
 
 ## Overview
 
@@ -38,6 +38,8 @@ A space must be connected to your Spike organization before Spike can post there
    * Add Spike to a space, or remove it. Spike can't read your messages.
 4. Spike lists your spaces under **Your spaces**. Click **Add Spike** next to each space you want.
 
+<figure><img src="../.gitbook/assets/google-chat/google-chat-connect-a-space.png" alt="Google Chat page in the Spike dashboard, with the Connect a space card and the Connect spaces button"><figcaption><p>Click Connect spaces on the Google Chat page.</p></figcaption></figure>
+
 Spike joins the space and marks it **Connected**. Signing in also links your Google account to your Spike user, if it is not linked yet. See [Link your account](#link-your-account).
 
 Access to your spaces lasts about an hour. To switch Google accounts, click **Use another account**.
@@ -53,7 +55,7 @@ Opening the link connects nothing. Only the **Connect space** button does.
 {% endtab %}
 {% endtabs %}
 
-<!-- SCREENSHOT: connect-spaces — the dashboard page "Connect Google Chat spaces", signed in, with "Your spaces" showing one space marked Connected and two with an "Add Spike" button -->
+<!-- SCREENSHOT: connect-spaces — the dashboard page "Connect Google Chat spaces" after signing in with Google, with "Your spaces" showing one space marked Connected and two with an "Add Spike" button -->
 
 {% hint style="info" %}
 A space belongs to one Spike organization. If a space is connected to another organization, someone in that organization must disconnect it first.
@@ -79,12 +81,12 @@ To see or remove the link, open your account settings in Spike, go to **Slack & 
 Add a connected space to an [escalation policy](../escalations/introduction-to-escalations.md):
 
 1. Open **Escalations** and edit a policy.
-2. Add an alert to a step and choose **Google Chat**. To alert a space together with other channels in the same step, click **Add simultaneous alert**.
+2. Add an alert to a level and choose **Google Chat**. To alert a space together with other channels in the same level, click **Add simultaneous alert**.
 3. Pick the space.
 
-<!-- SCREENSHOT: escalation-step — the escalation policy editor with an alert set to Google Chat and the space picker open on a connected space -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-escalation-level.png" alt="Escalation policy in Spike with a Google Chat alert to a space at Level 1"><figcaption><p>Level 1 of an escalation policy alerts a Google Chat space.</p></figcaption></figure>
 
-When an incident reaches that step, Spike posts a card in the space. The card shows:
+When an incident reaches that level, Spike posts a card in the space. The card shows:
 
 * The incident title, linked to the incident in Spike.
 * **New Incident** and the incident ID. After the incident reopens, this reads **Repeated Incident**.
@@ -110,7 +112,7 @@ The **⋯** button opens a menu with more actions.
 
 | Menu item | What it does | Shown when |
 | --- | --- | --- |
-| **Escalate** | Moves the incident to the next step of its escalation policy. | The incident runs an escalation policy and is not resolved. |
+| **Escalate** | Moves the incident to the next level of its escalation policy. | The incident runs an escalation policy and is not resolved. |
 | **Change escalation policy** | Opens a dialog to pick another policy. | The incident runs an escalation policy and is not resolved. |
 | **Add escalation policy** | Opens a dialog to pick a policy for the incident. | The incident pages people directly and runs no policy, and it is not resolved. |
 | **Set priority** | Opens a dialog to pick P1 to P5. | Always |
@@ -118,10 +120,10 @@ The **⋯** button opens a menu with more actions.
 | **Add me as responder** | Adds you as a responder on the incident. | Always |
 | **Open in Spike** | Opens the incident in the dashboard. | Always |
 
-<!-- SCREENSHOT: card-acknowledged-menu — the same card after Acknowledge, showing "ACKNOWLEDGED by <name>", the Unacknowledge, Resolve and Add note buttons, and the ⋯ menu open -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-incident-card-acknowledged.png" alt="Acknowledged incident card in Google Chat, with the name of the person who acknowledged it and the Unacknowledge, Resolve and Add note buttons"><figcaption><p>The card after someone acknowledges the incident.</p></figcaption></figure>
 
 {% hint style="info" %}
-An escalation policy is optional on an incident. An incident that only [pages people](../incidents/paging-people.md) has no next step, so its menu shows **Add escalation policy** in place of **Escalate**. If you add or change the policy of an acknowledged incident, the policy starts from its first step and the incident moves back to Triggered.
+An escalation policy is optional on an incident. An incident that only [pages people](../incidents/paging-people.md) has no next level, so its menu shows **Add escalation policy** in place of **Escalate**. If you add or change the policy of an acknowledged incident, the policy starts from its first level and the incident moves back to Triggered.
 {% endhint %}
 
 Your Spike team permissions apply to every action. If you may not act on the incident, Spike tells only you, and the incident does not change.
@@ -174,7 +176,9 @@ You can also type `oncall`, `help`, `connect` or `disconnect` without the slash,
 
 A schedule can have several people on call at once. `/oncall` lists all of them. When the schedule names its positions, the position follows the name, like "Ann (Primary)". Times are in your time zone.
 
-<!-- SCREENSHOT: oncall — the "On call now" card from /oncall, with one schedule that has two people on call with position labels, and the "Your shifts" card from /oncall me below it -->
+<figure><img src="../.gitbook/assets/google-chat/google-chat-oncall-me.png" alt="Your shifts card in Google Chat, the answer to the /oncall me command"><figcaption><p><code>/oncall me</code> shows the shifts you are on right now.</p></figcaption></figure>
+
+<!-- SCREENSHOT: oncall-now — the "On call now" card from /oncall, with one schedule that has two people on call with position labels -->
 
 ### Declare an incident
 
@@ -243,7 +247,7 @@ Spike never previews an incident of a private team, because everyone in the spac
 | Everything Spike sends to you | Run `/disconnect` in your direct message with Spike. This unlinks your account. |
 
 {% hint style="warning" %}
-When you disconnect a space, Spike stops posting alerts and on-call messages there. Escalation steps that post to the space stop reaching it. Run `/connect` in the space to connect it again.
+When you disconnect a space, Spike stops posting alerts and on-call messages there. Escalation levels that post to the space stop reaching it. Run `/connect` in the space to connect it again.
 {% endhint %}
 
 ---
