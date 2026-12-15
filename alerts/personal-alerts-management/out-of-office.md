@@ -1,5 +1,5 @@
 ---
-description: "Schedule Out of office to pause your alerts, and choose what happens to your on-call shifts — leave them, offload them to a colleague, or skip them so the rotation carries on without you."
+description: "Schedule Out of office to pause your alerts, and choose what happens to your on-call shifts: leave them, offload them to a colleague, or skip them."
 ---
 <figure><img src="../../.gitbook/assets/alerts/alerts-out-of-office-cover-1.png" alt="Out of office mode in Spike"><figcaption><p>Schedule Out of office and choose what happens to your on-call shifts.</p></figcaption></figure>
 

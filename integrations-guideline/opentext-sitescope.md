@@ -5,7 +5,7 @@ description: >-
 
 # Integrate Spike with OpenText SiteScope
 
-[OpenText SiteScope](https://www.opentext.com/products/sitescope) (formerly Micro Focus SiteScope, and HP SiteScope before that) is agentless infrastructure and application monitoring. Monitors run on a schedule against servers, databases, URLs, services and the network, and each run puts the monitor into one of three threshold categories — **good**, **warning** or **error**.
+[OpenText SiteScope](https://www.opentext.com/products/core-infrastructure-observability) (formerly Micro Focus SiteScope, and HP SiteScope before that) is agentless infrastructure and application monitoring. Monitors run on a schedule against servers, databases, URLs, services and the network, and each run puts the monitor into one of three threshold categories — **good**, **warning** or **error**.
 
 With this integration, a monitor going to **error** or **warning** opens an incident in Spike and escalates it through your policy, every later run of that same monitor lands on the incident that is already open instead of paging again, and the monitor going back to **good** resolves it.
 
