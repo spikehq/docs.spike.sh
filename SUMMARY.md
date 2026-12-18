@@ -114,6 +114,7 @@
 * [Setup integrations](integrations-guideline/setup-integrations.md)
 * [Archive an integration](integrations-guideline/archive-an-integration.md)
 * [Integrating with Webhooks](integrations-guideline/integrating-with-webhooks.md)
+* [Integrate Spike with Aikido Security](integrations-guideline/integrate-spike-with-aikido.md)
 * [Integrate Spike with Airbrake.io](integrations-guideline/integrate-spike-with-airbrake.md)
 * [Integrate Spike with Akamai mPulse](integrations-guideline/integrate-spike-with-akamai-mpulse.md)
 * [Integrate Spike with Apex ping](integrations-guideline/integrate-apex-ping-with-spike.md)
