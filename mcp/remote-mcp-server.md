@@ -62,7 +62,19 @@ Inspect and tune how alerts turn into incidents, and where Spike forwards events
 >
 > "Add a routing rule that sends database alerts to the platform escalation policy."
 >
+> "Add an else if to the Checkout rule that sets P1 when the title contains checkout."
+>
+> "Move the Database rule to the top of the run order."
+>
 > "Test the PagerDuty outbound webhook."
+
+Alert routing rules work as they do in the dashboard. See [Alert routing rules](../alerts/alert-rules.md) for how rules, branches and the run order behave.
+
+* **Run order.** `list_alert_routing_rules` lists a team's rules in the order they run. Rules that other teams route into the team come after them. `reorder_alert_routing_rules` sets the order: pass the team's id and every rule of the team once, first to run first. Spike refuses a list that leaves out a rule or names one twice.
+* **Branches.** `get_alert_routing_rule` shows a rule with one branch as `conditions` and `actions`. It shows a rule with more as `branches`, each with its id and its role: `IF`, `ELSE IF`, or `ELSE` for an else the rule already has. `create_alert_routing_rule` and `update_alert_routing_rule` take `branches`, the whole list of up to 10. Send each branch back with its id. A branch you leave out is removed.
+* **What branches can't do.** The tools can't add a new else, and they can't name or rename a branch. A rule with two or more branches can't use the suppressed or incident tags conditions.
+* **Someone else saved first.** `get_alert_routing_rule` returns the rule's `version`. Pass it to `update_alert_routing_rule`. If someone saved the rule after your read, Spike refuses the update and nothing is written. Read the rule again and make the change on what it returns. Turning a rule on or off is not checked against the version.
+* **Regex.** Regex match patterns use RE2 and ignore case. Spike refuses a pattern RE2 can't run when the rule is saved.
 
 ### Configuration and setup
 
@@ -88,7 +100,7 @@ The remote MCP server is available at `https://mcp.spike.sh/mcp`. There are two 
 
 1. Go to **Integrations** in the Spike dashboard.
 2. Click **New**.
-3. Search for **MCP** — or hit `Cmd + K` anywhere in the dashboard and search for MCP.
+3. Search for **MCP**, or press `Cmd + K` anywhere in the dashboard and search for MCP.
 
 Or jump straight there: [https://app.spike.sh/integrations/apps/mcp](https://app.spike.sh/integrations/apps/mcp)
 
@@ -204,7 +216,7 @@ curl -X POST https://mcp.spike.sh/mcp \
 ```
 
 {% hint style="warning" %}
-`x-team-id` is **required** for the incident write tools; the server uses it to route each action to the right team. Eight write tools (reassign, add/remove responders, add note, mute/unmute) are **OAuth only** and won't appear on an API-key connection, because they must be attributed to a real person.
+`x-team-id` is **required** for the incident write tools; the server uses it to route each action to the right team. Ten write tools are **OAuth only** and won't appear on an API-key connection, because they must be attributed to a real person. They are marked in [Available tools](#available-tools).
 {% endhint %}
 
 ## Getting the most out of it
@@ -249,7 +261,7 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 
 ## Available tools
 
-51 tools are available with an API key; 59 with OAuth. Tools marked **OAuth only** need a real user identity and appear only on a signed-in connection.
+59 tools are available with an API key; 69 with OAuth. Tools marked **OAuth only** need a real user identity and appear only on a signed-in connection.
 
 **Discovery**
 
@@ -261,6 +273,7 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 | `list_integration_types` | List available integration types |
 | `list_escalation_policies` | List escalation policies |
 | `list_services` | List services |
+| `list_messaging_channels` | List the Slack, Microsoft Teams and Discord channels connected to Spike |
 | `get_integration` | Full integration details |
 | `get_service` | Full service details |
 | `get_escalation_policy` | Full escalation policy details |
@@ -281,10 +294,13 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 | `resolve_incidents` | Resolve one or more incidents |
 | `unacknowledge_incidents` | Move incidents back to open |
 | `escalate_incidents` | Escalate to the next level |
+| `page_incident` | Page people about an incident now, on top of its escalation policy |
 | `set_incident_priority` | Set priority (p1 to p5) |
 | `set_incident_severity` | Set severity (sev1 to sev3) |
+| `add_responders` | Add responders to an incident |
+| `share_incident` | Share an incident with another team |
+| `stop_sharing_incident` | Stop sharing an incident with a team |
 | `reassign_incidents` *(OAuth only)* | Reassign to another responder |
-| `add_responders` *(OAuth only)* | Add responders to an incident |
 | `remove_responders` *(OAuth only)* | Remove responders |
 | `add_incident_note` *(OAuth only)* | Add a note to the timeline |
 | `mute_incidents` *(OAuth only)* | Mute alerts for incidents |
@@ -297,6 +313,7 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 | `who_is_on_call` | Who is on call now |
 | `get_active_shift` | The currently active shift for a schedule |
 | `list_schedules` | List on-call schedules |
+| `list_schedules_across_teams` | List the on-call schedules of every team you can open |
 | `get_schedule` | Schedule details with current and upcoming shifts |
 | `who_is_on_call_next` | Who is up next |
 | `get_user_upcoming_shifts` | A user's upcoming shifts |
@@ -309,10 +326,11 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 
 | Tool | Description |
 |---|---|
-| `list_alert_routing_rules` | List alert routing rules |
-| `get_alert_routing_rule` | Full rule details |
-| `update_alert_routing_rule` | Update a rule |
-| `create_alert_routing_rule` *(OAuth only)* | Create a rule |
+| `list_alert_routing_rules` | List a team's alert routing rules in run order |
+| `get_alert_routing_rule` | Full rule details: branches, conditions, actions and version |
+| `update_alert_routing_rule` | Update a rule or its branches; refused if someone saved it since your read |
+| `reorder_alert_routing_rules` | Set the order a team's rules run in |
+| `create_alert_routing_rule` *(OAuth only)* | Create a rule, with one branch or several |
 
 **Outbound webhooks**
 
@@ -323,6 +341,15 @@ Identifiers in Spike are **not interchangeable**. This is the single commonest c
 | `update_outbound_webhook` | Update a webhook |
 | `test_outbound_webhook` | Send a test event |
 | `create_outbound_webhook` *(OAuth only)* | Create a webhook |
+
+**Out of office**
+
+| Tool | Description |
+|---|---|
+| `list_out_of_office` | List members' out of office absences |
+| `schedule_out_of_office` *(OAuth only)* | Schedule an out of office |
+| `update_out_of_office` *(OAuth only)* | Change an out of office |
+| `cancel_out_of_office` *(OAuth only)* | Cancel an out of office |
 
 **Configuration**
 
