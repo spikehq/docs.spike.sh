@@ -23,7 +23,7 @@ The provider has two kinds of building blocks.
 * `spike_escalation_policy`
 * `spike_integration`
 * `spike_alert_routing_rule`
-* `spike_alert_routing_rule_order` (provider 0.3.0, unreleased)
+* `spike_alert_routing_rule_order` (requires provider 0.3.0 or later)
 * `spike_outbound_webhook`
 * `spike_oncall_schedule`
 

@@ -122,7 +122,7 @@ Changing `team_id` replaces the integration, and the replacement gets a new toke
 An alert routing rule (called an *alert rule* in the dashboard) changes incidents as they arrive. When an incident from the integrations it covers matches its conditions, Spike runs its actions in order. See [Alert routing rules](../alerts/alert-rules.md) for how rules behave in Spike.
 
 {% hint style="info" %}
-Branches, `version`, RE2 checks and `spike_alert_routing_rule_order` need provider version 0.3.0, which is not released yet. Until then the registry shows the earlier version.
+Branches, `version`, RE2 checks and `spike_alert_routing_rule_order` require provider 0.3.0 or later.
 {% endhint %}
 
 A rule is written in one of two forms:
@@ -206,6 +206,8 @@ resource "spike_alert_routing_rule_order" "payments" {
 * **Every rule, every time.** Spike orders all of a team's rules at once. If someone creates a rule outside Terraform, the next plan shows a change to `rule_ids`, and the apply stops until you add the rule to the list or archive it.
 * **Destroying it only stops managing the order.** Nothing is archived. The rules keep running in the order they have.
 * **Import** by the team's id: `terraform import spike_alert_routing_rule_order.payments <team_id>`. `rule_ids` is read from Spike.
+
+[Full reference](https://registry.terraform.io/providers/spikehq/spike/latest/docs/resources/alert_routing_rule_order)
 
 ## spike\_outbound\_webhook
 
