@@ -1,6 +1,6 @@
 ---
 description: >-
-  The six Spike records the Terraform provider creates and owns: services, escalation policies, integrations, routing rules, webhooks and on-call schedules.
+  The Spike records the Terraform provider creates and owns: services, escalation policies, integrations, routing rules and their run order, webhooks and on-call schedules.
 ---
 
 # Resources
@@ -8,7 +8,7 @@ description: >-
 A resource is a record Terraform creates, updates and owns. Each one belongs to a team: set `team_id` to the team's 24-character id, or omit it to use the provider's default team.
 
 {% hint style="warning" %}
-Destroying any of these archives it rather than deleting it, and the Spike API cannot undo an archive. Restore from the Spike dashboard. See [Destroying archives, it does not delete](README.md#destroying-archives-it-does-not-delete).
+Destroying any of these, except `spike_alert_routing_rule_order`, archives it rather than deleting it, and the Spike API cannot undo an archive. Restore from the Spike dashboard. See [Destroying archives, it does not delete](README.md#destroying-archives-it-does-not-delete).
 {% endhint %}
 
 The full argument reference for every resource lives on the [Terraform Registry](https://registry.terraform.io/providers/spikehq/spike/latest/docs). This page is a tour of what each resource is for and how the pieces fit together.
@@ -119,39 +119,93 @@ Changing `team_id` replaces the integration, and the replacement gets a new toke
 
 ## spike\_alert\_routing\_rule
 
-An alert routing rule (called an *alert rule* in the dashboard) changes incidents as they arrive. When an incident from the integrations it covers matches its `condition_groups`, Spike runs its `actions` in order.
+An alert routing rule (called an *alert rule* in the dashboard) changes incidents as they arrive. When an incident from the integrations it covers matches its conditions, Spike runs its actions in order. See [Alert routing rules](../alerts/alert-rules.md) for how rules behave in Spike.
+
+{% hint style="info" %}
+Branches, `version`, RE2 checks and `spike_alert_routing_rule_order` need provider version 0.3.0, which is not released yet. Until then the registry shows the earlier version.
+{% endhint %}
+
+A rule is written in one of two forms:
+
+* **One branch:** top-level `condition_groups` and `actions`. A configuration written before branches existed keeps working and plans no change.
+* **Branches:** `branches`, a list of 1 to 10 branches, each with its own `condition_groups` and `actions`. Spike checks them in order and runs the actions of the first branch that matches. `branches` can't be set together with the top-level `condition_groups` and `actions`.
 
 Key arguments:
 
 * `name` (required).
-* `condition_groups` (required): the rule matches when any group matches, and a group matches when all of its conditions do.
-* `actions` (required): what the rule does, in order, such as set priority or severity, reassign, change the escalation policy, call an outbound webhook, resolve on a timer, or route to another team.
+* `condition_groups` and `actions`, or `branches`. The rule (or branch) matches when any group matches, and a group matches when all of its conditions do.
 * `integration_ids`, `service_ids`, `description`, `enabled`, `team_id` (optional).
+* `version` (computed): the rule's version in Spike.
 
 ```terraform
-resource "spike_alert_routing_rule" "checkout_after_hours" {
-  name            = "Checkout failures after hours"
-  integration_ids = [spike_integration.checkout_datadog.id]
+resource "spike_alert_routing_rule" "checkout_triage" {
+  name = "Checkout triage"
 
-  condition_groups = [
+  branches = [
     {
-      conditions = [
-        { type = "incidentMessage", comparator = "contains", text = "checkout" },
-        { type = "incidentTiming", start = "20:00", end = "08:00", timezone = "Europe/London" },
+      condition_groups = [
+        {
+          conditions = [
+            { type = "incidentMessage", comparator = "contains", text = "checkout" },
+            { type = "priority", priority = "p1" },
+          ]
+        },
+      ]
+      actions = [
+        { type = "reassignIncident", user_id = data.spike_user.ada.id },
       ]
     },
-  ]
-
-  actions = [
-    { type = "priority", priority = "p1" },
-    { type = "reassignIncident", user_id = data.spike_user.ada.id },
+    {
+      condition_groups = [
+        { conditions = [{ type = "incidentMessage", comparator = "regexMatch", text = "^checkout(-api)? " }] },
+      ]
+      actions = [{ type = "priority", priority = "p2" }]
+    },
   ]
 }
 ```
 
 Omit `integration_ids` to cover every integration of the team. `service_ids` narrows the rule further and needs `integration_ids` alongside it.
 
+Things to know about branches:
+
+* Each branch has a computed `id` and `name`, read from Spike. Terraform never sets a branch name, so a name given in the dashboard is kept.
+* If a rule has several branches in Spike, for example because someone added one in the dashboard, write it as `branches`. A configuration in the one-branch form is refused at plan time with a message saying so. Import reads such a rule as `branches`.
+* A rule with several branches can't use `incidentSuppressed` or `suppressedInTimeframe`.
+* You can't add a new else: a last branch that matches every incident (`allIncidents`). If the rule already ends with a branch that matches every incident in Spike, Terraform keeps it as the last branch. That includes a plain rule whose only condition is **Apply to all incidents**, so you can add branches above it. Keep that branch last in `branches`.
+
+**Regex patterns are checked at plan time.** A `regexMatch` pattern must be one Spike's RE2 engine can run. Lookahead, lookbehind, backreferences, a repeat count above 1000 and inline flag groups such as `(?i)` are errors at plan time. Patterns match without regard to case. If an existing configuration uses one of these, rewrite the pattern before upgrading.
+
+**Changes made outside Terraform.** Every update sends the `version` Terraform last read. If the rule was changed since, for example in the dashboard, Spike refuses the update, nothing is written, and Terraform reports **Alert routing rule changed outside Terraform**. Run `terraform apply` again without `-refresh=false`: the refresh reads the change, and the plan shows what applying your configuration would undo.
+
 [Full reference](https://registry.terraform.io/providers/spikehq/spike/latest/docs/resources/alert_routing_rule)
+
+## spike\_alert\_routing\_rule\_order
+
+The order a team's alert routing rules run in. The first rule in `rule_ids` runs first. A team has one order, so the resource's id is the team's id.
+
+Key arguments:
+
+* `rule_ids` (required): every alert routing rule of the team, in the order they run. This includes rules made in the dashboard, by id. Leave out rules that other teams route into this team: they have no place in the list.
+* `team_id` (optional): defaults to the provider's team.
+
+```terraform
+resource "spike_alert_routing_rule_order" "payments" {
+  team_id = data.spike_team.payments.id
+
+  rule_ids = [
+    spike_alert_routing_rule.checkout_outage.id,
+    spike_alert_routing_rule.checkout_triage.id,
+    spike_alert_routing_rule.staging_quiet.id,
+    # A rule made in the dashboard.
+    "66a1f0c2e4b0a1b2c3d4e5f7",
+  ]
+}
+```
+
+* **Every rule, every time.** Spike orders all of a team's rules at once. If someone creates a rule outside Terraform, the next plan shows a change to `rule_ids`, and the apply stops until you add the rule to the list or archive it.
+* **Destroying it only stops managing the order.** Nothing is archived. The rules keep running in the order they have.
+* **Import** by the team's id: `terraform import spike_alert_routing_rule_order.payments <team_id>`. `rule_ids` is read from Spike.
 
 ## spike\_outbound\_webhook
 

@@ -23,6 +23,7 @@ The provider has two kinds of building blocks.
 * `spike_escalation_policy`
 * `spike_integration`
 * `spike_alert_routing_rule`
+* `spike_alert_routing_rule_order` (provider 0.3.0, unreleased)
 * `spike_outbound_webhook`
 * `spike_oncall_schedule`
 
@@ -158,7 +159,7 @@ Because a destroy is a soft archive, a few things follow that are worth knowing 
 
 ## Where to go next
 
-* [Resources](resources.md): the six records Terraform creates and owns.
+* [Resources](resources.md): the records Terraform creates and owns.
 * [Data sources](data-sources.md): the eight lookups for referencing existing records.
 * [`spikehq/spike` on the Terraform Registry](https://registry.terraform.io/providers/spikehq/spike/latest/docs): the full argument-by-argument reference, generated from the provider.
 
