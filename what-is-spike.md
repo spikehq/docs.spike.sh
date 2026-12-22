@@ -1,10 +1,10 @@
 ---
-description: Spike is an on-call and incident management platform that alerts the right person when something breaks in your infrastructure.
+description: Spike is an AI-native incident management and on-call platform that alerts the right person when something breaks in your infrastructure.
 ---
 
 # What is Spike?
 
-Spike is an on-call and incident management platform. When a monitoring tool detects an issue, Spike creates an incident. Then, it alerts the right person and escalates until someone responds.
+Spike is an AI-native incident management and on-call platform. When a monitoring tool detects an issue, Spike creates an incident. Then, it alerts the right person and escalates until someone responds.
 
 ## How Spike works
 
@@ -47,3 +47,7 @@ Spike reaches your team through phone calls, SMS, email, Slack, Microsoft Teams,
 {% hint style="info" %}
 To see Spike in action, book a call at [calendly.com/spikehq](https://calendly.com/spikehq) or email [demo@spike.sh](mailto:demo@spike.sh).
 {% endhint %}
+
+## AI in Spike
+
+AI works across these modules rather than as a separate one. It writes incident titles, suggests severity and priority, answers questions when you mention @Spike in Slack, and lets AI tools work with your Spike data through the MCP server.

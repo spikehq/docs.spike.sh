@@ -52,7 +52,7 @@ After selecting the Webhook option, paste the webhook you copied earlier from th
 
 ## Receive alerts
 
-For your new or already existing monitors, follow these simple steps to send alerts to Spike.
+For new or existing monitors, follow these steps to send alerts to Spike.
 
 ![](<../.gitbook/assets/5 Dashboard  Uptime Robot 2019-07-04 17-38-55.png>)
 

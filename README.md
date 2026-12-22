@@ -1,10 +1,10 @@
 ---
-description: "Documentation for Spike's incident management platform — integrations, on-call schedules, escalation policies, Playbooks, and status pages."
+description: "Documentation for Spike's AI-native incident management platform: integrations, on-call schedules, escalation policies, Playbooks and status pages."
 ---
 
 # Introduction
 
-Spike is an incident management platform for on-call teams. These docs cover setting up integrations, on-call schedules, escalation policies, Playbooks, and status pages. For questions or feedback, email [support@spike.sh](mailto:support@spike.sh).
+Spike is an AI-native incident management and on-call platform for modern teams of every size. These docs cover setting up integrations, on-call schedules, escalation policies, Playbooks, and status pages. For questions or feedback, email [support@spike.sh](mailto:support@spike.sh).
 
 ## Spike basics
 

@@ -1,5 +1,5 @@
 ---
-description: "Use Spike's webhook integration to create an incident directly from your own code with a simple POST request today."
+description: "Use Spike's webhook integration to create an incident directly from your own code with one POST request."
 ---
 
 # Integrating with Webhooks
