@@ -1,5 +1,5 @@
 ---
-description: Get incident alerts and on-call shift notifications on Telegram. Acknowledge or resolve incidents with a simple command.
+description: Get incident alerts and on-call shift notifications on Telegram. Acknowledge or resolve incidents with one command.
 ---
 
 # Telegram

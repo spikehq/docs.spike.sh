@@ -1,9 +1,9 @@
 ---
-description: "Step-by-step instructions for setting up any integration with Spike, from simple webhooks to native tool connections."
+description: "Step-by-step instructions for setting up any integration with Spike, from webhooks to native tool connections."
 ---
 # Setup integrations
 
-Follow the simple instructions on how to setup an integration with Spike.
+Follow these steps to set up an integration with Spike.
 
 {% content-ref url="integrate-spike-with-aws.md" %}
 [integrate-spike-with-aws.md](integrate-spike-with-aws.md)
