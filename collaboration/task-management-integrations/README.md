@@ -16,11 +16,11 @@ Anyone on your team can create tickets from incidents. Access is not restricted 
 
 ### Are these integrations bi-directional?
 
-No. Spike sends incident data to your project management tool. Updates made in that tool don't sync back to Spike.
+[Jira Cloud](jira-cloud.md), through the Spike for Jira app, syncs status and priority both ways and posts incident updates as Jira comments. [Linear](linear.md) also syncs status and comments back to Spike. ClickUp, Shortcut and Jira (self-hosted) only send incident data to your tool. Updates made there don't sync back to Spike.
 
 ### Privacy
 
-Spike doesn't read data from your project management platform, including user, task, or project info. Spike only sends incident data.
+For ClickUp, Shortcut and Jira (self-hosted), Spike doesn't read data from your project management platform, including user, task or project info. Spike only sends incident data. Jira Cloud and Linear read the linked tickets to keep them in sync. See [Jira Cloud privacy](jira-cloud.md#privacy).
 
 {% hint style="info" %}
 More integrations are planned. Email [support@spike.sh](mailto:support@spike.sh) to request one.

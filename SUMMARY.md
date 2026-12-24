@@ -12,6 +12,8 @@
 * [Acknowledge timeout](incidents/acknowledge-timeout.md)
 * [Grouping incidents](incidents/grouping-incidents.md)
 * [Priority and severity](incidents/priority-and-severity.md)
+* [Incident tags](incidents/incident-tags.md)
+* [Custom fields](incidents/custom-fields.md)
 * [Mute alerts](incidents/mute-alerts.md)
 * [Reassign incidents](incidents/reassign-incidents.md)
 * [Sharing incidents](incidents/sharing-incidents.md)
@@ -53,7 +55,7 @@
 ## Collaboration
 
 * [Task management integrations](collaboration/task-management-integrations/README.md)
-  * [JIRA Cloud](collaboration/task-management-integrations/jira-cloud.md)
+  * [Jira Cloud](collaboration/task-management-integrations/jira-cloud.md)
   * [JIRA server (self-hosted)](collaboration/task-management-integrations/jira-server-self-hosted.md)
   * [ClickUp](collaboration/task-management-integrations/clickup.md)
   * [Linear integration](collaboration/task-management-integrations/linear.md)
@@ -296,6 +298,7 @@
 * [Roles and access](administration/roles-and-access.md)
 * [Single Sign-On (SSO)](administration/sso.md)
 * [Sign-in rules](administration/sign-in-rules.md)
+* [Two-factor authentication](administration/two-factor-authentication.md)
 * [Our notification numbers](administration/our-notification-numbers.md)
 * [Contact the support team](administration/contact-the-support-team.md)
 * [Adding team members](administration/adding-team-members.md)

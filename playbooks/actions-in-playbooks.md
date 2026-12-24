@@ -6,6 +6,8 @@ description: "All actions available in Spike Playbooks — run in the order you 
 
 Each Playbook can include one or more of the following actions. Actions run in the order you define.
 
+To run a Playbook only on some incidents, add conditions, such as a **Custom field** condition. See [Automating Playbooks](automating-your-playbooks.md#step-3-define-conditions-optional). Playbooks have no **Incident tags** condition. It is only in [alert routing rules](../alerts/alert-rules.md#incident-tags).
+
 ## Actions
 
 - **Add responder** — Add one or more team members to the incident.
@@ -23,6 +25,9 @@ Each Playbook can include one or more of the following actions. Actions run in t
 - **Create incident on status page** — Publish the incident to your status page and notify subscribers.
 - **Resolve incidents on status page** — Mark the status page incident as resolved.
 - **Resolve by timer after** — Automatically resolve the incident after a set duration.
+- **Add tags** — Add tags to the incident. Type a new name to create a tag. [Learn more about incident tags](../incidents/incident-tags.md)
+- **Remove tags** — Remove tags from the incident. [Learn more about incident tags](../incidents/incident-tags.md)
+- **Set custom fields** — Write key-value pairs to the incident's custom fields. A value can also be people or on-call schedules, resolved when the Playbook runs. [Learn more about custom fields](../incidents/custom-fields.md)
 
 ## Examples
 

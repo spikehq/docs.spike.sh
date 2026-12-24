@@ -22,6 +22,7 @@ Choose whether the automation applies to all integrations and services or only s
 - **Incident details** — match by payload key/value pairs or regex
 - **Incident occurrences** — trigger based on how many times an incident has occurred within a timeframe
 - **Priority or severity** — match by P1–P5 or SEV1–SEV3
+- **Custom field** — match a custom field's value: equals, does not equal, contains, regex match, is empty or is not empty. [Learn more about custom fields](../incidents/custom-fields.md)
 
 Combine multiple conditions using AND/OR logic. For example: run the Playbook if the incident is P1 priority OR contains "Down" in its title.
 

@@ -8,6 +8,8 @@ As an admin, you can enforce authentication via **Google** or **SAML SSO** for a
 
 To configure, visit [Settings > Organisation](https://app.spike.sh/settings/general/organisation).
 
+Each member can also protect their own account with a code from an authenticator app. See [Two-factor authentication](two-factor-authentication.md).
+
 <figure><img src="../.gitbook/assets/administration/administration-sign-in-rules-1.png" alt="Sign-in rules on Spike"><figcaption></figcaption></figure>
 
 ## Enforce Google or SAML SSO
