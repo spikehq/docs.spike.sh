@@ -16,7 +16,7 @@ Anyone on your team can create tickets from incidents. Access is not restricted 
 
 ### Are these integrations bi-directional?
 
-[Jira Cloud](jira-cloud.md), through the Spike for Jira app, syncs both ways: status, priority and comments. [Linear](linear.md) also syncs status and comments back to Spike. ClickUp, Shortcut and Jira (self-hosted) only send incident data to your tool. Updates made there don't sync back to Spike.
+[Jira Cloud](jira-cloud.md), through the Spike for Jira app, syncs status and priority both ways and posts incident updates as Jira comments. [Linear](linear.md) also syncs status and comments back to Spike. ClickUp, Shortcut and Jira (self-hosted) only send incident data to your tool. Updates made there don't sync back to Spike.
 
 ### Privacy
 

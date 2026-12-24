@@ -106,7 +106,7 @@ Playbooks do not have the **Incident tags** condition.
 
 The **Incident tags** condition reads the tags after the incident is created. It also sees tags that an earlier rule in the same run added or removed.
 
-When an alert routing rule routes an incident to another team, its tags stay on the incident. **Add tags** is one of the actions you can use together with **Route to other team**.
+When an alert routing rule routes an incident to another team, the tags that rule adds go with the incident to that team. **Add tags** is one of the actions you can use together with **Route to other team**.
 
 ---
 

@@ -221,7 +221,7 @@ Takes the tags you pick off the incident. [Learn more about incident tags](../in
 
 ### Set custom fields
 
-Writes key and value pairs to the incident's custom fields. A key the incident already has gets the new value. Values are fixed text.
+Writes key and value pairs to the incident's custom fields. A key the incident already has gets the new value. Values are fixed text, or people and on-call schedules you pick. A schedule becomes whoever is on call when the rule runs. [Learn more about custom fields](../incidents/custom-fields.md)
 
 ### Change escalation policy
 

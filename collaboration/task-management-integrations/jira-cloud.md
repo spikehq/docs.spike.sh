@@ -1,13 +1,13 @@
 ---
 description: >-
-  Connect Jira Cloud to Spike with the Spike for Jira app. Link incidents to work items and sync status, priority and comments both ways.
+  Connect Jira Cloud to Spike with the Spike for Jira app. Link incidents to work items, sync status and priority both ways, and post incident updates as Jira comments.
 ---
 
 # Jira Cloud
 
 <figure><img src="../../.gitbook/assets/collaboration/jira-cloud-incident-card.png" alt="Jira ticket card on a Spike incident with PAY-482, its status In Progress, priority High, 3 comments, the assignee and Sync on"><figcaption><p>A linked Jira ticket on the incident page.</p></figcaption></figure>
 
-Spike for Jira is the Spike app for Jira Cloud. It connects a Jira site to your Spike organisation. Then you can link incidents to Jira work items, and Spike keeps their status, priority and comments in sync.
+Spike for Jira is the Spike app for Jira Cloud. It connects a Jira site to your Spike organisation. Then you can link incidents to Jira work items. Spike keeps their status and priority in sync, and posts incident updates as comments on the ticket.
 
 ## Overview
 
@@ -33,7 +33,7 @@ You need:
 
 * A Jira site admin, to install Spike for Jira and to open its admin page in Jira.
 * A Spike admin, to confirm the connection in Spike.
-* A Jira inbound integration in Spike, with a service and an escalation policy. Incidents created from Jira open on it. See [Integrate Spike with Jira](../../integrations-guideline/integrate-spike-with-jira.md).
+* A Jira inbound integration in Spike, with a service and an escalation policy, to create incidents from Jira. Incidents created from Jira open on it. The site connects without one. See [Integrate Spike with Jira](../../integrations-guideline/integrate-spike-with-jira.md).
 
 One Jira site connects to one Spike organisation. One Spike organisation can connect several Jira sites.
 
@@ -46,7 +46,7 @@ One Jira site connects to one Spike organisation. One Spike organisation can con
 3. In Jira, the Jira admin goes to **Jira settings → Apps → Spike**. The admin page shows **Connect this Jira site to Spike**.
 4. The Jira admin clicks **Connect to Spike**. Spike opens in a new tab.
 5. A Spike admin checks the site and the organisation and clicks **Connect**.
-6. Back in Jira, the Jira admin clicks **Check again**. The admin page shows **Connected**.
+6. Back in Jira, the admin page shows **Connected**. It checks for about a minute after you click **Connect to Spike**. If the Spike admin confirms later, reload the page.
 
 <figure><img src="../../.gitbook/assets/collaboration/jira-cloud-connect-confirm.png" alt="Spike dialog Connect acme-robotics to Acme Robotics? with Cancel and Connect"><figcaption><p>A Spike admin confirms the Jira site.</p></figcaption></figure>
 
@@ -54,11 +54,11 @@ One Jira site connects to one Spike organisation. One Spike organisation can con
 The connect link expires after 10 minutes. If it expires, click **Connect to Spike** again in Jira to get a new one.
 {% endhint %}
 
-If your organisation has no Jira inbound integration yet, Spike shows **Create a Jira inbound integration to finish connecting**. Click **Create Jira inbound integration**, give it a service and an escalation policy, then come back and connect.
+The site connects without a Jira inbound integration. Until your organisation has one, the **Jira Cloud** page shows **Create a Jira inbound integration so people can raise incidents from Jira**. Click **Create Jira inbound integration** and give it a service and an escalation policy.
 
 ### Connect from Spike
 
-When Spike for Jira is installed on a site that your organisation can claim, the site shows **Waiting for a Spike admin** on the **Jira Cloud** page in Spike. A Spike admin can click **Connect** in the page header to confirm it there.
+When Spike for Jira is installed on a site that Spike matches to your organisation, the admin page in Jira shows **Waiting for a Spike admin**. In Spike, the **Jira Cloud** page lists the site as **Not connected**. A Spike admin clicks **Connect** in the page header to connect it.
 
 <figure><img src="../../.gitbook/assets/collaboration/jira-cloud-spike-page.png" alt="Jira Cloud page in Spike with 1 site connected, the tabs Configure and Create incidents automatically, the Jira sites card and the Your Jira accounts card"><figcaption><p>The Jira Cloud page in Spike lists your Jira sites and your linked Jira accounts.</p></figcaption></figure>
 
@@ -120,7 +120,7 @@ A work item can have one open incident created from it. While that incident is t
 When an incident has Jira tickets, the incident page shows them in the **Jira ticket** card. The card shows each ticket's status, priority, assignee and number of comments. Spike reads the tickets from Jira when you open the page, and Jira's changes keep the card current.
 
 * **Refresh** reads the tickets from Jira again.
-* **Link a Jira ticket** links one more ticket. Enter a **Ticket key or link**, like `KAN-12`. For a key, also pick the **Jira site**.
+* **Link a Jira ticket** links one more ticket. Enter a **Ticket key or link**, like `KAN-12`. If your organisation has several Jira sites and you enter a key, also pick the **Jira site**.
 * **Sync on** and **Sync off** turn sync on or off for one ticket. With sync off, Spike ignores changes to that ticket both ways.
 * The unlink icon asks **Unlink *key*?** "The ticket stays in Jira. Spike stops syncing it with this incident."
 
@@ -144,7 +144,7 @@ When someone deletes a linked work item in Jira, Spike takes it off the incident
 
 ### Incidents with several tickets
 
-An incident can have several Jira tickets. Then:
+An incident can have up to 20 Jira tickets. When two or more of them have sync on:
 
 * Spike stops updating Jira. Status, priority and comments no longer go to the tickets.
 * The first ticket to move to an in-progress status acknowledges the incident.
@@ -198,9 +198,9 @@ Create incidents applies to new work items only. Work items that exist already d
 
 From Spike, go to **Integrations** → **Jira Cloud** and click **Disconnect** on the site. From Jira, a Jira admin clicks **Disconnect** on the Spike for Jira admin page. Both ask you to type `disconnect` to confirm.
 
-Spike stops syncing with the site. Links between incidents and work items stay. You can connect the site again later.
+Spike stops syncing with the site. Links between incidents and work items stay. Everyone's Jira account links for that site are removed. You can connect the site again later.
 
-If someone uninstalls Spike for Jira from the Jira site, the site shows **Spike for Jira removed** in Spike.
+If someone uninstalls Spike for Jira from the Jira site, Spike disconnects the site. The **Jira Cloud** page lists it as **Not connected**.
 
 ---
 
@@ -218,7 +218,7 @@ Spike for Jira asks Jira for these permissions:
 
 When Atlassian reports that a Jira user closed their account, Spike replaces that user's name with "Former Jira user".
 
-When Spike creates an incident from a work item, it keeps the work item's key and fields as the incident's payload. It does not keep the work item's comments.
+When Spike creates an incident from a work item, it keeps the work item's ID, key and link, and its summary, work type, space and priority, as the incident's payload. It does not keep the description, the comments or the people on the work item.
 
 ---
 
@@ -228,10 +228,10 @@ When Spike creates an incident from a work item, it keeps the work item's key an
 | --- | --- | --- |
 | **Waiting for a Spike admin** | Spike for Jira is installed, but no Spike admin has confirmed the site. | A Spike admin clicks **Connect** on the **Jira Cloud** page in Spike. |
 | "Another Spike organisation has already connected this Jira site." | The site belongs to another Spike organisation. | Disconnect it there first, then connect it here. |
-| **Create a Jira inbound integration to finish connecting** | Your organisation has no Jira inbound integration. | Create one, then connect again. |
+| **Create a Jira inbound integration so people can raise incidents from Jira** | The site is connected, but your organisation has no Jira inbound integration that can take incidents. | Click **Create Jira inbound integration** and give it a service and an escalation policy. |
 | "This link is not valid or has expired. Start again from Jira." | The account link is older than 10 minutes. | Start again from the **Spike** panel in Jira. |
 | No **Create incident** in the Spike panel | An incident created from this work item is still open. | Resolve that incident, or link another incident. |
-| Spike does not update the ticket | The incident has two or more tickets, the ticket's sync is off, or the space's sync is off. | Unlink extra tickets, turn **Sync on**, or check the space on the admin page. |
+| Spike does not update the ticket | The incident has two or more tickets with sync on, the ticket's sync is off, or the space's sync is off. | Unlink extra tickets, turn **Sync on**, or check the space on the admin page. |
 
 ---
 

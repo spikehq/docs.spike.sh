@@ -85,7 +85,7 @@ The **Custom fields (n)** section sits below **Payload** and the links. It start
 * Click the heading to open or fold it.
 * The pencil, **Edit custom fields**, opens the dialog. It shows while the section is open, for people who can edit.
 * **Copy fields as JSON** copies all fields as one JSON object. Anyone who can see the incident can use it.
-* Click a key or a value to copy it.
+* Click a key or a text value to copy it.
 * A phone number that starts with `+` becomes a link you can tap to call.
 
 ---
@@ -102,7 +102,7 @@ Values are fixed text, or picks from people and on-call schedules. A picked sche
 
 <figure><img src="../.gitbook/assets/incidents/custom-fields-alert-routing-rule.png" alt="Alert routing rule with the condition Incident title contains checkout and a Set custom fields action with runbook, service owner and slack channel"><figcaption><p>An alert routing rule that sets three custom fields.</p></figcaption></figure>
 
-When several alert routing rules set the same key, the rule created last wins. When an alert routing rule and a Playbook set the same key, the one that writes last wins. A rule that runs again, for example on a reopened incident, overwrites a value that a person typed.
+When several alert routing rules set the same key, the rule that runs last wins. Rules run in the order the alert routing list shows. See [How rules run](../alerts/alert-rules.md#how-rules-run). When an alert routing rule and a Playbook set the same key, the one that writes last wins. A rule that runs again, for example on a reopened incident, overwrites a value that a person typed.
 
 ### Custom field condition
 
