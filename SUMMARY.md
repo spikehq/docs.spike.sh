@@ -299,6 +299,7 @@
 * [Single Sign-On (SSO)](administration/sso.md)
 * [Sign-in rules](administration/sign-in-rules.md)
 * [Two-factor authentication](administration/two-factor-authentication.md)
+* [Sessions and email change](administration/sessions-and-email-change.md)
 * [Our notification numbers](administration/our-notification-numbers.md)
 * [Contact the support team](administration/contact-the-support-team.md)
 * [Adding team members](administration/adding-team-members.md)
