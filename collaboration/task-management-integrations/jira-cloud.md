@@ -79,7 +79,7 @@ To search and link incidents from Jira, each person links their Jira account to 
 
 Only members of the Spike organisation that connected the site can link a Jira account.
 
-To unlink, click **Unlink** beside **Linked as *name*** in Jira. Or, in Spike, go to **Integrations** → **Jira Cloud** and click **Unlink** under **Your Jira accounts**.
+To unlink, click **Unlink** beside **Linked as *name*** in Jira. Or, in Spike, go to **Integrations → Jira Cloud** and click **Unlink** under **Your Jira accounts**.
 
 ---
 
@@ -196,7 +196,7 @@ Create incidents applies to new work items only. Work items that exist already d
 
 ## Disconnect a site
 
-From Spike, go to **Integrations** → **Jira Cloud** and click **Disconnect** on the site. From Jira, a Jira admin clicks **Disconnect** on the Spike for Jira admin page. Both ask you to type `disconnect` to confirm.
+From Spike, go to **Integrations → Jira Cloud** and click **Disconnect** on the site. From Jira, a Jira admin clicks **Disconnect** on the Spike for Jira admin page. Both ask you to type `disconnect` to confirm.
 
 Spike stops syncing with the site. Links between incidents and work items stay. Everyone's Jira account links for that site are removed. You can connect the site again later.
 

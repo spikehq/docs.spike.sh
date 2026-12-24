@@ -143,7 +143,7 @@ Wrong codes on the mobile app and on the web count together. After 5 wrong codes
 
 ### Sign out on the app
 
-When you sign out on the latest version of the app, Spike also ends that phone's session on the server. To sign out a phone that you do not have with you, end its session in **Account > Sessions**. See [Sessions and email change](sessions-and-email-change.md).
+When you sign out on the latest version of the app, Spike also ends that phone's session on the server. To sign out a phone that you do not have with you, end its session in **Account → Sessions**. See [Sessions and email change](sessions-and-email-change.md).
 
 ---
 
@@ -296,7 +296,7 @@ Try these steps in order:
    * You are signed out everywhere: the web, the mobile app, MCP connections and remembered browsers.
    * You and the other admins of your organisation get an email about the reset.
 
-To sign out the lost phone, end its session in **Account > Sessions**. See [Sessions and email change](sessions-and-email-change.md).
+To sign out the lost phone, end its session in **Account → Sessions**. See [Sessions and email change](sessions-and-email-change.md).
 
 ---
 
