@@ -20,6 +20,10 @@ This integration helps you stay informed about critical project activities, enab
 Spike will automatically group repeated incidents and also suppress alerts while incident is open. You can set up [alert rules](https://docs.spike.sh/alerts/alert-rules) to determine incident severity and take actions accordingly. Auto-resolution is supported when issues are resolved or closed.
 {% endhint %}
 
+{% hint style="info" %}
+Using Jira Cloud? The Spike for Jira app links incidents and work items and syncs them both ways. It can also create incidents automatically from new work items. It needs this Jira inbound integration as the place where those incidents open. See [Jira Cloud](../collaboration/task-management-integrations/jira-cloud.md).
+{% endhint %}
+
 ## Set up instructions
 
 **Step 1:** Create a Jira integration in the Spike dashboard and copy the webhook URL.

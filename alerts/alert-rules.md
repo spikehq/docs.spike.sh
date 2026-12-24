@@ -108,7 +108,7 @@ It takes the same comparisons as the title, plus greater than, less than, greate
 
 ### Custom field
 
-True if one of the incident's custom fields equals, does not equal, contains, or is a regex match for a value, or is empty or not empty. Values set by rules higher in the list count.
+True if one of the incident's custom fields equals, does not equal, contains, or is a regex match for a value, or is empty or not empty. Values set by rules higher in the list count. [Learn more about custom fields](../incidents/custom-fields.md)
 
 ### Incident repeated
 
@@ -136,7 +136,7 @@ True if the incident has the severity you pick, from the alert or set by a rule 
 
 ### Incident tags
 
-With **contains**, true if the incident has any of the tags you pick. With **does not contain**, true if it has none of them. Tags added by rules higher in the list count.
+With **contains**, true if the incident has any of the tags you pick. With **does not contain**, true if it has none of them. Tags added by rules higher in the list count. [Learn more about incident tags](../incidents/incident-tags.md)
 
 ### Time of day
 
@@ -213,11 +213,11 @@ Sets the incident's severity. [Learn more about severity](../incidents/priority-
 
 ### Add tags
 
-Adds the tags you pick to the incident. Pick existing tags or type a name to create one.
+Adds the tags you pick to the incident. Pick existing tags or type a name to create one. [Learn more about incident tags](../incidents/incident-tags.md)
 
 ### Remove tags
 
-Takes the tags you pick off the incident.
+Takes the tags you pick off the incident. [Learn more about incident tags](../incidents/incident-tags.md)
 
 ### Set custom fields
 
